@@ -14,6 +14,14 @@ export const projects: Project[] = [
     tags: ['TrueNAS', 'OpenWrt', 'Tailscale', 'Docker'],
   },
   {
+    title: 'Homelab NOC',
+    summary:
+      'Dark-terminal Network Operations Center dashboard with real-time server-side health checks, interactive hop-by-hop route trace, port registry, and CIDR calculator.',
+    tags: ['Docker', 'Nginx', 'Tailscale', 'GitHub Pages'],
+    href: 'https://wynn014.github.io/homelab-noc/',
+    hrefLabel: 'Live demo',
+  },
+  {
     title: 'AI Fleet',
     summary:
       'Self-hosted multi-bot workflow running on TrueNAS, connected to Discord, Telegram, and n8n for daily reminders, language drills, and weekly reviews.',
