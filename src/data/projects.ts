@@ -1,0 +1,31 @@
+export type Project = {
+  title: string
+  summary: string
+  tags: string[]
+  href?: string
+  hrefLabel?: string
+}
+
+export const projects: Project[] = [
+  {
+    title: 'TrueNAS Home Lab & Automation Stack',
+    summary:
+      'Self-hosted TrueNAS SCALE server, OpenWrt router, Tailscale mesh VPN, and Docker services (Immich, FileBrowser, n8n, Uptime Kuma, AdGuard Home).',
+    tags: ['TrueNAS', 'OpenWrt', 'Tailscale', 'Docker'],
+  },
+  {
+    title: 'Arch Linux + Hyprland Rice',
+    summary:
+      'Daily-driver Arch setup with Hyprland, Caelestia dynamic theming, local Ollama, and custom desktop scripts.',
+    tags: ['Arch', 'Hyprland', 'Caelestia', 'Ollama'],
+    href: 'https://github.com/Wynn014/dotfiles',
+    hrefLabel: 'GitHub',
+  },
+  {
+    title: 'Kumpleto PH',
+    summary: 'Live web project built and deployed on GitHub Pages.',
+    tags: ['Web', 'GitHub Pages'],
+    href: 'https://wynn014.github.io/kumpleto-ph/',
+    hrefLabel: 'Live site',
+  },
+]
