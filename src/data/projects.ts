@@ -10,7 +10,7 @@ export const projects: Project[] = [
   {
     title: 'TrueNAS Home Lab & Automation Stack',
     summary:
-      'Self-hosted TrueNAS SCALE server, OpenWrt router, Tailscale mesh VPN, and Docker services (Immich, FileBrowser, n8n, Uptime Kuma, AdGuard Home).',
+      'Self-hosted TrueNAS SCALE server, OpenWrt router, Tailscale mesh VPN, and Docker services (Jellyfin, Immich, FileBrowser, n8n, Uptime Kuma, AdGuard Home).',
     tags: ['TrueNAS', 'OpenWrt', 'Tailscale', 'Docker'],
   },
   {
