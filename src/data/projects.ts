@@ -14,6 +14,12 @@ export const projects: Project[] = [
     tags: ['TrueNAS', 'OpenWrt', 'Tailscale', 'Docker'],
   },
   {
+    title: 'AI Fleet',
+    summary:
+      'Self-hosted multi-bot workflow running on TrueNAS, connected to Discord, Telegram, and n8n for daily reminders, language drills, and weekly reviews.',
+    tags: ['Discord', 'Telegram', 'n8n', 'Docker'],
+  },
+  {
     title: 'Arch Linux + Hyprland Rice',
     summary:
       'Daily-driver Arch setup with Hyprland, Caelestia dynamic theming, local Ollama, and custom desktop scripts.',
