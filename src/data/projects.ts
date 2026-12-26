@@ -24,8 +24,8 @@ export const projects: Project[] = [
   {
     title: 'AI Fleet',
     summary:
-      'Self-hosted multi-bot workflow running on TrueNAS, connected to Discord, Telegram, and n8n for daily reminders, language drills, and weekly reviews.',
-    tags: ['Discord', 'Telegram', 'n8n', 'Docker'],
+      'Self-hosted multi-bot workflow running on TrueNAS, connected to Discord and n8n for daily reminders, language drills, and weekly reviews.',
+    tags: ['Discord', 'n8n', 'Docker', 'TrueNAS'],
   },
   {
     title: 'Arch Linux + Hyprland Rice',
