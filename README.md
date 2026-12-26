@@ -1,6 +1,6 @@
 # Whinzen Ayhon portfolio
 
-A simple glass profile for Whinzen Ayhon. One page, labeled section links, and a midnight indigo frosted-glass look.
+A simple glass profile for Whinzen Ayhon. One page, labeled section links, and a deep indigo frosted-glass look.
 
 ## Edit content
 
