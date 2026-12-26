@@ -9,6 +9,12 @@ export type PortfolioEvent = {
 
 export const events: PortfolioEvent[] = [
   {
+    date: 'Dec 26',
+    title: 'n8n Community Workshop: Meta Ads & AI Newsletters with n8n',
+    place: 'n8n Community Events, Google Meet',
+    mode: 'Online',
+  },
+  {
     date: 'Dec 20',
     title: 'Your Model Got It Wrong. Now What?',
     place: 'Tutorials Dojo',
