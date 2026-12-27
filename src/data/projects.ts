@@ -8,9 +8,17 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'Prism — Multi-Model AI Comparison CLI',
+    summary:
+      'Python CLI that sends one prompt concurrently to three AI models via OpenRouter (Claude, DeepSeek, Grok), streams responses side by side in terminal panels, and runs a judge model to score answers (1–10) and synthesize a final Markdown report. Supports free-model mode, custom model flags, and an offline mock demo.',
+    tags: ['Python', 'OpenRouter', 'CLI', 'Dec 2026'],
+    href: 'https://github.com/Wynn014/prism',
+    hrefLabel: 'GitHub',
+  },
+  {
     title: 'TrueNAS Home Lab & Automation Stack',
     summary:
-      'Self-hosted TrueNAS SCALE server, OpenWrt router, Tailscale mesh VPN, and Docker services (Homepage, Homelab NOC, Jellyfin, Immich, FileBrowser, n8n, Uptime Kuma, AdGuard Home, Portainer), plus a Cryptomator AES-256 encrypted photo vault.',
+      'Self-hosted TrueNAS SCALE server with a 10.9 TiB ZFS RAIDZ2 pool, OpenWrt router, Tailscale mesh VPN, and Docker services (Homepage, Homelab NOC, Jellyfin, Immich, FileBrowser, n8n, Uptime Kuma, AdGuard Home, Portainer).',
     tags: ['TrueNAS', 'OpenWrt', 'Tailscale', 'Docker'],
   },
   {
@@ -24,8 +32,8 @@ export const projects: Project[] = [
   {
     title: 'AI Fleet',
     summary:
-      'Self-hosted multi-bot workflow running on TrueNAS, connected to Discord and n8n for daily reminders, language drills, and weekly reviews.',
-    tags: ['Discord', 'n8n', 'Docker', 'TrueNAS'],
+      'Containerized Python multi-agent Discord automation bot on TrueNAS that pulls live host telemetry, including ZFS storage, CPU, RAM, uptime, and service health.',
+    tags: ['Discord', 'Python', 'Docker', 'TrueNAS'],
   },
   {
     title: 'Arch Linux + Hyprland Rice',
@@ -37,8 +45,9 @@ export const projects: Project[] = [
   },
   {
     title: 'Kumpleto PH',
-    summary: 'Live web project built and deployed on GitHub Pages.',
-    tags: ['Web', 'GitHub Pages'],
+    summary:
+      'Mobile-friendly, senior-friendly chat-style assistant that lists requirements for 13 Philippine government transactions, with fees shown as placeholders that link to official pages. Supports English, Taglish, Filipino, and Bisaya, plus search by PSA location code (PSGC). Built with HTML, CSS, and JavaScript and deployed on GitHub Pages.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
     href: 'https://wynn014.github.io/kumpleto-ph/',
     hrefLabel: 'Live site',
   },

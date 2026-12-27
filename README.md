@@ -6,7 +6,7 @@ A simple glass profile for Whinzen Ayhon. One page, labeled section links, and a
 
 All copy lives in `src/data/`:
 
-- `profile.ts`: name, intro, roles, skills, quote
+- `profile.ts`: name, intro, education, roles, skills, quote
 - `projects.ts`: project cards
 - `certs.ts`: 2026 certificates; images live in `public/certs/`
 - `events.ts`: 2026 events
