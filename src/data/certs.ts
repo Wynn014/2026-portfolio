@@ -12,6 +12,47 @@ export type Cert = {
   category: CertCategory
 }
 
+export type FeaturedCert = {
+  title: string
+  issuer: string
+  date: string
+  status?: string
+  file?: string
+}
+
+export const featuredCerts: FeaturedCert[] = [
+  {
+    title: 'JLPT N5',
+    issuer: 'Japanese-Language Proficiency Test · sat in Manila',
+    date: 'Dec 2026',
+    status: 'Results pending',
+  },
+  {
+    file: 'cisco-ndg-linux-unhatched.png',
+    title: 'NDG Linux Unhatched',
+    issuer: 'Cisco Networking Academy · DICT-ITU DTC Initiative',
+    date: 'Oct 2026',
+  },
+  {
+    file: 'cisco-intro-cybersecurity.png',
+    title: 'Introduction to Cybersecurity',
+    issuer: 'Cisco Networking Academy',
+    date: 'Oct 2026',
+  },
+  {
+    file: 'cisco-networking-basics.png',
+    title: 'Networking Basics',
+    issuer: 'Cisco Networking Academy',
+    date: 'Sep 2026',
+  },
+  {
+    file: 'aws-foundations-cloud-essentials.png',
+    title: 'AWS Foundations: Getting Started with the AWS Cloud Essentials',
+    issuer: 'Amazon Web Services (AWS)',
+    date: 'Aug 2026',
+  },
+]
+
 export const certCategories: CertCategory[] = [
   'Cisco Networking Academy',
   'Cloud & Technical',
@@ -140,38 +181,10 @@ export const certs: Cert[] = [
     category: 'Events & Community',
   },
   {
-    file: 'acm-tipqc-ctrl-alt-succeed.png',
-    title: 'ACM TIP QC General Assembly: Ctrl+Alt+Succeed',
-    issuer: 'ACM Student Chapter · TIP QC',
-    date: 'Oct 6, 2026',
-    category: 'Events & Community',
-  },
-  {
     file: 'tipqc-math-enhancement-program.png',
     title: 'Math Enhancement Program',
     issuer: 'TIP QC Mathematics and Physics Department',
     date: 'Jul 3, 2026',
-    category: 'Campus & Memberships',
-  },
-  {
-    file: 'jdsaap-tipqc-membership.png',
-    title: 'JDSAAP Certificate of Membership (AY 2026-2027)',
-    issuer: 'JDSAAP · TIP QC',
-    date: 'Aug 28, 2026',
-    category: 'Campus & Memberships',
-  },
-  {
-    file: 'jissa-tipqc-membership.png',
-    title: 'JISSA Certificate of Membership (AY 2026-2027)',
-    issuer: 'JISSA · TIP QC',
-    date: 'Sep 8, 2026',
-    category: 'Campus & Memberships',
-  },
-  {
-    file: 'acm-tipqc-membership.png',
-    title: 'ACM TIP QC Certificate of Membership (AY 2026-2027)',
-    issuer: 'ACM Student Chapter · TIP QC',
-    date: 'AY 2026-2027',
     category: 'Campus & Memberships',
   },
 ]

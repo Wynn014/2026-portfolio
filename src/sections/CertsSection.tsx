@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { CertLightbox } from '../components/CertLightbox'
-import { certCategories, certs, type CertCategory } from '../data/certs'
+import { certCategories, certs, featuredCerts, type CertCategory } from '../data/certs'
 
 type Filter = 'all' | CertCategory
 
@@ -20,6 +20,13 @@ export function CertsSection() {
   const closeLightbox = useCallback(() => setOpenIndex(null), [])
   const changeIndex = useCallback((index: number) => setOpenIndex(index), [])
 
+  const openFeaturedCert = useCallback((file: string) => {
+    const index = certs.findIndex((cert) => cert.file === file)
+    if (index < 0) return
+    setFilter('all')
+    setOpenIndex(index)
+  }, [])
+
   return (
     <section id="certs" className="profile-section">
       <p className="kicker">2026 Certs</p>
@@ -27,7 +34,43 @@ export function CertsSection() {
         <h2 className="section-title">Learning log</h2>
         <span>{certs.length} certificates</span>
       </div>
-      <div className="pills" style={{ marginBottom: 12 }}>
+
+      <p className="section-label">Featured</p>
+      <div className="cert-list featured-certs">
+        {featuredCerts.map((cert) => {
+          const file = cert.file
+          if (file) {
+            return (
+              <button
+                type="button"
+                className="cert-row"
+                key={cert.title}
+                onClick={() => openFeaturedCert(file)}
+              >
+                <span className="cert-copy">
+                  <strong>{cert.title}</strong>
+                  <span className="cert-issuer">{cert.issuer}</span>
+                  <span className="cert-date">{cert.date}</span>
+                </span>
+                <span className="cert-view">View</span>
+              </button>
+            )
+          }
+
+          return (
+            <div className="cert-row is-static" key={cert.title}>
+              <span className="cert-copy">
+                <strong>{cert.title}</strong>
+                <span className="cert-issuer">{cert.issuer}</span>
+                <span className="cert-date">{cert.date}</span>
+              </span>
+              {cert.status ? <span className="mode Pending">{cert.status}</span> : null}
+            </div>
+          )
+        })}
+      </div>
+
+      <div className="pills" style={{ marginBottom: 12, marginTop: 16 }}>
         <button
           type="button"
           className={`filter-pill${filter === 'all' ? ' is-on' : ''}`}
