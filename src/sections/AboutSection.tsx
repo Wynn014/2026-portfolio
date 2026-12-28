@@ -18,7 +18,10 @@ export function AboutSection() {
           </span>
         ))}
       </div>
-      <blockquote className="quote">“{profile.quote}”</blockquote>
+      <blockquote className="quote">
+        “{profile.quote}”
+        <cite className="quote-cite">- {profile.name}</cite>
+      </blockquote>
 
       <p className="section-label">Education</p>
       <div className="education-list">
