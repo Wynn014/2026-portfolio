@@ -14,6 +14,7 @@ export const profile = {
     'Networking',
     'TrueNAS',
     'Docker',
+    'Kubernetes / k3d',
     'Tailscale',
     'Python',
     'C++',

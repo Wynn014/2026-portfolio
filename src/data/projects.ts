@@ -30,10 +30,28 @@ export const projects: Project[] = [
     hrefLabel: 'Live demo',
   },
   {
+    title: 'Homelab Sentinel',
+    summary:
+      'Simple local scripts that automatically back up and restore an Arch Linux laptop and a TrueNAS server.',
+    tags: ['Arch', 'TrueNAS', 'Bash', 'Python'],
+    href: 'https://github.com/Wynn014/homelab-sentinel',
+    hrefLabel: 'GitHub',
+  },
+  {
+    title: 'TrueNAS Login Monitor',
+    summary:
+      'Lightweight script for TrueNAS SCALE that tracks admin login attempts and sends alerts.',
+    tags: ['TrueNAS', 'Python', 'Monitoring', 'Alerts'],
+    href: 'https://github.com/Wynn014/truenas-login-monitor',
+    hrefLabel: 'GitHub',
+  },
+  {
     title: 'AI Fleet',
     summary:
       'Containerized Python multi-agent Discord automation bot on TrueNAS that pulls live host telemetry, including ZFS storage, CPU, RAM, uptime, and service health.',
     tags: ['Discord', 'Python', 'Docker', 'TrueNAS'],
+    href: 'https://github.com/Wynn014/truenas-ai-fleet',
+    hrefLabel: 'GitHub',
   },
   {
     title: 'Arch Linux + Hyprland Rice',
@@ -41,6 +59,30 @@ export const projects: Project[] = [
       'Daily-driver Arch setup with Hyprland, Caelestia dynamic theming, local Ollama, and custom desktop scripts.',
     tags: ['Arch', 'Hyprland', 'Caelestia', 'Ollama'],
     href: 'https://github.com/Wynn014/dotfiles',
+    hrefLabel: 'GitHub',
+  },
+  {
+    title: 'Hypr Spatial Audio',
+    summary:
+      'Simple spatial-audio daemon for Hyprland that shifts sound cues based on the active window.',
+    tags: ['Hyprland', 'Python', 'Audio', 'Linux'],
+    href: 'https://github.com/Wynn014/hypr-spatial-audio',
+    hrefLabel: 'GitHub',
+  },
+  {
+    title: 'Hypr Voice Orchestrator',
+    summary:
+      'Local voice controller for Hyprland that opens, closes, and switches apps and windows by voice.',
+    tags: ['Hyprland', 'Python', 'faster-whisper', 'Voice'],
+    href: 'https://github.com/Wynn014/hypr-voice-orchestrator',
+    hrefLabel: 'GitHub',
+  },
+  {
+    title: 'Kubernetes Homelab Lab',
+    summary:
+      'Simple hands-on Kubernetes lab using Docker, k3d, and kubectl with starter manifests and setup scripts.',
+    tags: ['Kubernetes', 'k3d', 'Docker', 'kubectl'],
+    href: 'https://github.com/Wynn014/k8s-homelab-lab',
     hrefLabel: 'GitHub',
   },
   {
