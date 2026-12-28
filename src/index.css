@@ -876,3 +876,131 @@ h3,
     background: var(--glass-strong);
   }
 }
+
+/* Project architecture diagrams */
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.diagram-btn {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--sky);
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.diagram-btn:hover {
+  background: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.diagram-btn:focus-visible,
+.cert-lightbox-close:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+.diagram-panel {
+  width: min(1080px, 100%);
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.diagram-head {
+  min-width: 0;
+}
+
+.diagram-head .kicker {
+  margin-bottom: 2px;
+}
+
+.diagram-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.diagram-caption {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.diagram-wrap {
+  min-height: 0;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(186, 210, 255, 0.08);
+}
+
+.arch-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(64svh, 620px);
+  margin: 0 auto;
+}
+
+.arch-node-label {
+  fill: var(--text);
+  font-family: "Space Grotesk", Manrope, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.arch-node-sub {
+  fill: rgba(226, 232, 255, 0.7);
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.arch-group-label {
+  fill: var(--cyan);
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 979px) {
+  .project-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .diagram-panel {
+    max-height: calc(100svh - 24px - var(--safe-top) - var(--safe-bottom));
+  }
+
+  .diagram-wrap {
+    padding: 4px;
+  }
+
+  .arch-diagram {
+    max-height: none;
+  }
+
+  .arch-diagram.is-vertical .arch-node-label {
+    font-size: 16.5px;
+  }
+
+  .arch-diagram.is-vertical .arch-node-sub {
+    font-size: 13px;
+  }
+
+  .arch-diagram.is-vertical .arch-group-label {
+    font-size: 12px;
+  }
+}
