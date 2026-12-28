@@ -17,9 +17,9 @@ const GROUP_PAD = 10
 const GROUP_LABEL = 22
 
 const TONES: Record<DiagramTone, { fill: string; stroke: string }> = {
-  core: { fill: 'rgba(56, 189, 248, 0.14)', stroke: 'rgba(56, 189, 248, 0.85)' },
-  ext: { fill: 'rgba(167, 139, 250, 0.1)', stroke: 'rgba(167, 139, 250, 0.6)' },
-  base: { fill: 'rgba(148, 163, 184, 0.08)', stroke: 'rgba(186, 210, 255, 0.32)' },
+  core: { fill: '#152b39', stroke: '#30b0e8' },
+  ext: { fill: '#142e3b', stroke: '#286888' },
+  base: { fill: '#181d24', stroke: '#243447' },
 }
 
 /** Point where the line from the rect center toward (tx, ty) leaves the rect. */
@@ -96,10 +96,10 @@ export function ArchitectureDiagram({ diagram, title, vertical }: ArchitectureDi
       <desc id={descId}>{description}</desc>
       <defs>
         <marker id={arrow} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc" />
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#38b8f8" />
         </marker>
         <marker id={arrowStart} viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M 10 0 L 0 5 L 10 10 z" fill="#7dd3fc" />
+          <path d="M 10 0 L 0 5 L 10 10 z" fill="#38b8f8" />
         </marker>
       </defs>
 
@@ -111,8 +111,8 @@ export function ArchitectureDiagram({ diagram, title, vertical }: ArchitectureDi
             width={g.rect.w}
             height={g.rect.h}
             rx={16}
-            fill="rgba(255, 255, 255, 0.025)"
-            stroke="rgba(186, 210, 255, 0.24)"
+            fill="#0f131a"
+            stroke="#1f2c3a"
             strokeDasharray="5 5"
           />
           <text x={g.rect.x + 12} y={g.rect.y + 20} className="arch-group-label">
@@ -134,7 +134,7 @@ export function ArchitectureDiagram({ diagram, title, vertical }: ArchitectureDi
             y1={p1.y}
             x2={p2.x}
             y2={p2.y}
-            stroke="rgba(125, 211, 252, 0.75)"
+            stroke="#2888b8"
             strokeWidth={1.6}
             strokeDasharray={e.dashed ? '5 4' : undefined}
             markerEnd={`url(#${arrow})`}
@@ -154,7 +154,7 @@ export function ArchitectureDiagram({ diagram, title, vertical }: ArchitectureDi
         const startY = r.y + (r.h - blockH) / 2 + (vertical ? 15 : 14)
         return (
           <g key={n.id}>
-            <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={12} fill="#0b1024" />
+            <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={12} fill="#121923" />
             <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={12} fill={tone.fill} stroke={tone.stroke} strokeWidth={1.3} />
             <text x={r.x + r.w / 2} y={startY} textAnchor="middle" className="arch-node-label">
               {n.label}
