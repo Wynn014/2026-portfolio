@@ -27,19 +27,6 @@ export const profile = {
       org: 'Technological Institute of the Philippines – Quezon City',
       dates: '2026–2030 (Expected)',
     },
-    {
-      school: 'Don Antonio de Zuzuarregui Sr. Memorial Academy (DAZSMA) – Antipolo',
-      levels: [
-        { title: 'Senior High School – STEM Strand', dates: '2024 – April 2026' },
-        { title: 'Junior High School', dates: '2020 – 2024' },
-        { title: 'Elementary, Grades 5–6', dates: '2018 – 2020' },
-      ],
-    },
-    {
-      title: 'Elementary, Grades 1–4',
-      org: 'Smarty Montessori School',
-      dates: '2014 – 2018',
-    },
   ],
   roles: [
     {
