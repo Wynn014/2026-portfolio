@@ -30,3 +30,9 @@ npm run build
 ## GitHub Pages
 
 Pushes to `main` build the static site and deploy it to `https://wynn014.github.io/2026-portfolio/`. The Vite base path is `/2026-portfolio/`.
+
+## Full system architecture
+
+One map of the whole homelab and Arch workstation: the network and Tailscale mesh, the Arch Linux laptop with its 10 workspaces, the TrueNAS SCALE server and its services, the 22 n8n workflows, the 17 AI fleet bots, the Redmi Note phone, GitHub, and Google Drive.
+
+![Full System Architecture Diagram](assets/Full_System_Architecture_Diagram.png)
