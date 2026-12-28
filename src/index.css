@@ -123,23 +123,6 @@ h3,
   -webkit-backdrop-filter: blur(28px) saturate(1.4);
 }
 
-.brand-mark {
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(160deg, #152b39 0%, #0f131a 100%);
-  border: 1px solid #286888;
-  box-shadow: 0 0 18px rgba(56, 184, 248, 0.18);
-  flex: none;
-}
-
-.brand-mark svg {
-  width: 16px;
-  height: 16px;
-}
-
 .topbar {
   position: fixed;
   top: 0;

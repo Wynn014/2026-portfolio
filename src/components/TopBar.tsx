@@ -1,4 +1,3 @@
-import { BrandMark } from './BrandMark'
 import { profile } from '../data/profile'
 import { useClock } from '../hooks/useClock'
 
@@ -8,7 +7,6 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="topbar-brand">
-        <BrandMark />
         <strong>{profile.brand}</strong>
       </div>
       <div className="topbar-meta">
