@@ -8,7 +8,7 @@ export const profile = {
   intro:
     'First-year BSIT student at T.I.P. Quezon City focused on DevOps, cloud, and computer networking. I build and run a self-hosted TrueNAS SCALE homelab with Docker containers, a Tailscale mesh VPN, n8n workflow automation, and live monitoring dashboards, backed by Cisco Networking Academy and AWS training. Seeking a junior DevOps, platform, SRE, or cloud internship.',
   quote:
-    "The choices you take today will shape your future, just don't give up and always show up and someday you will just look back and realize how far you've come.",
+    "The choices you make today shape your future. Keep showing up, never give up, and one day you'll look back and see how far you've come.",
   skills: [
     'Linux / Arch',
     'Networking',
