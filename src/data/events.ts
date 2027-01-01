@@ -9,6 +9,12 @@ export type PortfolioEvent = {
 
 export const events: PortfolioEvent[] = [
   {
+    date: 'Dec 30',
+    title: 'Stellar PH Builder Year-End Party 2026',
+    place: 'Stellar Philippines & Rise In, Quezon City',
+    mode: 'On-site',
+  },
+  {
     date: 'Dec 26',
     title: 'n8n Community Workshop: Meta Ads & AI Newsletters with n8n',
     place: 'n8n Community Events, Google Meet',
