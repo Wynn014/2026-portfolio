@@ -20,6 +20,8 @@ export const profile = {
     'C++',
     'Cloud / AWS',
     'n8n',
+    'Prometheus / Grafana',
+    'Ollama',
   ],
   education: [
     {

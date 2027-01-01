@@ -10,6 +10,40 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'Relay — Phone Access to My Laptop and Homelab',
+    diagram: 'relay',
+    summary:
+      'Android app that connects my phone to my laptop and home server over a private Tailscale network. It shows my day, syncs notes and study cards, browses files, and lets me see and control the laptop screen. A small hub on the server keeps the basics working when the laptop is off. Phones pair with a one-time code and can be removed at any time. Built with Claude Code.',
+    tags: ['Android', 'Python', 'JavaScript', 'Tailscale', 'Jan 2027'],
+  },
+  {
+    title: 'Dispatch — Personal AI Assistant',
+    diagram: 'dispatch',
+    summary:
+      'Chat and voice assistant on my laptop with one lead and nine specialist roles. It uses Claude first, switches to free cloud models when needed, and can answer fully offline with a local model. Spoken answers are generated on the laptop. Built with Claude Code.',
+    tags: ['Python', 'Ollama', 'OpenRouter', 'Voice'],
+  },
+  {
+    title: 'Study Hub',
+    summary:
+      'Flashcard system for Japanese, Mandarin, networking, cloud, and coding. It schedules reviews by how well I remembered each card, and my progress stays in sync between laptop, phone, and Discord. Built with Claude Code.',
+    tags: ['Python', 'SQLite', 'JavaScript', 'Spaced repetition'],
+  },
+  {
+    title: 'Arch Command Center',
+    summary:
+      'Local dashboard for my Arch Linux laptop and homelab: system health, services, backups, and quick actions in one window. Its colors follow the desktop wallpaper, and it only listens on the laptop itself. Built with Claude Code.',
+    tags: ['Python', 'JavaScript', 'Arch', 'Monitoring'],
+  },
+  {
+    title: 'Homelab n8n Workflows',
+    summary:
+      'Self-hosted n8n workflows that run daily briefings, study drills, and homelab, backup, and security checks, with results sent to Discord and my phone.',
+    tags: ['n8n', 'Automation', 'Discord', 'ntfy'],
+    href: 'https://github.com/Wynn014/homelab-n8n-workflows',
+    hrefLabel: 'GitHub',
+  },
+  {
     title: 'Prism — Multi-Model AI Comparison CLI',
     diagram: 'prism',
     summary:
@@ -22,7 +56,7 @@ export const projects: Project[] = [
     title: 'TrueNAS Home Lab & Automation Stack',
     diagram: 'homelab-stack',
     summary:
-      'Self-hosted TrueNAS SCALE server with a 10.9 TiB ZFS RAIDZ2 pool, OpenWrt router, Tailscale mesh VPN, and Docker services (Homepage, Homelab NOC, Jellyfin, Immich, FileBrowser, n8n, Uptime Kuma, AdGuard Home, Portainer).',
+      'Self-hosted TrueNAS SCALE server with a 10.9 TiB ZFS RAIDZ2 pool, OpenWrt router, Tailscale mesh VPN, and Docker services (Homepage, Homelab NOC, Jellyfin, Immich, FileBrowser, n8n, Prometheus, Grafana, AdGuard Home, Portainer).',
     tags: ['TrueNAS', 'OpenWrt', 'Tailscale', 'Docker'],
   },
   {
@@ -56,7 +90,7 @@ export const projects: Project[] = [
     title: 'AI Fleet',
     diagram: 'ai-fleet',
     summary:
-      'Containerized Python multi-agent Discord automation bot on TrueNAS that pulls live host telemetry, including ZFS storage, CPU, RAM, uptime, and service health.',
+      'Containerized Python multi-agent Discord automation bot on TrueNAS that pulls live host telemetry, including ZFS storage, CPU, RAM, uptime, and service health. It also saves notes and to-dos and runs study reviews from Discord.',
     tags: ['Discord', 'Python', 'Docker', 'TrueNAS'],
     href: 'https://github.com/Wynn014/truenas-ai-fleet',
     hrefLabel: 'GitHub',

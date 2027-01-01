@@ -33,6 +33,39 @@ export type Diagram = {
 
 /** Architecture diagrams for the Selected work cards, keyed by each project's diagram id. */
 export const diagrams: Record<string, Diagram> = {
+  'relay': {
+    caption:
+      'The phone talks to the laptop over Tailscale. When the laptop is off, a small hub on the home server answers instead and passes on notes and reviews later.',
+    nodes: [
+      { id: 'phone', c: 0, r: 1, label: 'Relay app', sub: ['Android'], tone: 'ext' },
+      { id: 'vpn', c: 1, r: 1, label: 'Tailscale', sub: ['private, encrypted'] },
+      { id: 'laptop', c: 2, r: 0, label: 'Laptop gateway', sub: ['screen, files, AI'], tone: 'core' },
+      { id: 'hub', c: 2, r: 2, label: 'Server hub', sub: ['always on'], tone: 'core' },
+    ],
+    edges: [
+      { from: 'phone', to: 'vpn', both: true },
+      { from: 'vpn', to: 'laptop', both: true },
+      { from: 'vpn', to: 'hub', both: true },
+      { from: 'laptop', to: 'hub', both: true, dashed: true },
+    ],
+  },
+  'dispatch': {
+    caption:
+      'Dispatch picks the right specialist roles for each question, then uses Claude, free cloud models, or a local model, in that order.',
+    nodes: [
+      { id: 'ask', c: 0, r: 1, label: 'Your question', sub: ['typed or spoken'], tone: 'ext' },
+      { id: 'lead', c: 1, r: 1, label: 'Dispatch', sub: ['lead + 9 roles'], tone: 'core' },
+      { id: 'claude', c: 2, r: 0, label: 'Claude', sub: ['first choice'] },
+      { id: 'free', c: 2, r: 1, label: 'OpenRouter', sub: ['free models'] },
+      { id: 'local', c: 2, r: 2, label: 'Ollama', sub: ['offline'] },
+    ],
+    edges: [
+      { from: 'ask', to: 'lead', both: true },
+      { from: 'lead', to: 'claude' },
+      { from: 'lead', to: 'free', dashed: true },
+      { from: 'lead', to: 'local', dashed: true },
+    ],
+  },
   'prism': {
     caption:
       'Prism sends one question to three AI models through OpenRouter at the same time, streams their answers side by side, then a judge model scores them and saves the best answer as a Markdown report.',
@@ -71,7 +104,7 @@ export const diagrams: Record<string, Diagram> = {
       { id: 'zfs', c: 2, r: 2, label: 'ZFS RAIDZ2 pool', sub: ['10.9 TiB'] },
       { id: 'media', c: 3, r: 0, label: 'Media apps', sub: ['Jellyfin, Immich,', 'FileBrowser'] },
       { id: 'auto', c: 3, r: 1, label: 'Automation + DNS', sub: ['n8n, AdGuard Home'] },
-      { id: 'dash', c: 3, r: 2, label: 'Dashboards', sub: ['Homelab NOC, Homepage,', 'Uptime Kuma, Portainer'] },
+      { id: 'dash', c: 3, r: 2, label: 'Dashboards', sub: ['Homelab NOC, Homepage,', 'Grafana, Portainer'] },
     ],
     groups: [{ id: 'docker', label: 'Docker apps', nodes: ['media', 'auto', 'dash'] }],
     edges: [
