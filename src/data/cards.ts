@@ -56,7 +56,7 @@ export const projects: Project[] = [
     title: 'TrueNAS Home Lab & Automation Stack',
     diagram: 'homelab-stack',
     summary:
-      'Self-hosted TrueNAS SCALE server with a 12 TB of drives in ZFS RAIDZ2, OpenWrt router, Tailscale mesh VPN, and Docker services (Homepage, Homelab NOC, Jellyfin, Immich, FileBrowser, n8n, Uptime Kuma, Prometheus, Grafana, AdGuard Home, Portainer).',
+      'Self-hosted TrueNAS SCALE server with 12 TB of drives in ZFS RAIDZ2, OpenWrt router, Tailscale mesh VPN, and Docker services (Homepage, Homelab NOC, Jellyfin, Immich, FileBrowser, n8n, Uptime Kuma, Prometheus, Grafana, AdGuard Home, Portainer).',
     tags: ['TrueNAS', 'OpenWrt', 'Tailscale', 'Docker'],
   },
   {
