@@ -104,7 +104,7 @@ export const diagrams: Record<string, Diagram> = {
       { id: 'zfs', c: 2, r: 2, label: 'ZFS RAIDZ2 pool', sub: ['10.9 TiB'] },
       { id: 'media', c: 3, r: 0, label: 'Media apps', sub: ['Jellyfin, Immich,', 'FileBrowser'] },
       { id: 'auto', c: 3, r: 1, label: 'Automation + DNS', sub: ['n8n, AdGuard Home'] },
-      { id: 'dash', c: 3, r: 2, label: 'Dashboards', sub: ['Homelab NOC, Homepage,', 'Grafana, Portainer'] },
+      { id: 'dash', c: 3, r: 2, label: 'Dashboards', sub: ['Homelab NOC, Homepage,', 'Uptime Kuma, Grafana, Portainer'] },
     ],
     groups: [{ id: 'docker', label: 'Docker apps', nodes: ['media', 'auto', 'dash'] }],
     edges: [
