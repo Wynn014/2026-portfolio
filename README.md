@@ -31,9 +31,14 @@ The dev server serves the site at `http://127.0.0.1:5173/2026-portfolio/`.
 npm run build
 ```
 
-## GitHub Pages
+## Hosting
 
-Pushes to `main` build the static site and deploy it to `https://wynn014.github.io/2026-portfolio/`. The Vite base path is `/2026-portfolio/`.
+Pushes to `main` update both sites:
+
+- Vercel, the main address: https://whinzenayhon.vercel.app/
+- GitHub Pages: https://wynn014.github.io/2026-portfolio/
+
+The Vite base path is `/` on Vercel and `/2026-portfolio/` everywhere else.
 
 ## Full system architecture
 
