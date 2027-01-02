@@ -33,11 +33,11 @@ export type Diagram = {
 
 /** Architecture diagrams for the Selected work cards, keyed by each project's diagram id. */
 export const diagrams: Record<string, Diagram> = {
-  'relay': {
+  'orbit': {
     caption:
       'The phone talks to the laptop over Tailscale. When the laptop is off, a small hub on the home server answers instead and passes on notes and reviews later.',
     nodes: [
-      { id: 'phone', c: 0, r: 1, label: 'Relay app', sub: ['Android'], tone: 'ext' },
+      { id: 'phone', c: 0, r: 1, label: 'Orbit app', sub: ['Android'], tone: 'ext' },
       { id: 'vpn', c: 1, r: 1, label: 'Tailscale', sub: ['private, encrypted'] },
       { id: 'laptop', c: 2, r: 0, label: 'Laptop gateway', sub: ['screen, files, AI'], tone: 'core' },
       { id: 'hub', c: 2, r: 2, label: 'Server hub', sub: ['always on'], tone: 'core' },
@@ -92,26 +92,28 @@ export const diagrams: Record<string, Diagram> = {
   },
   'homelab-stack': {
     caption:
-      'Home devices reach the TrueNAS SCALE server over the LAN, or through Tailscale when away, and TrueNAS serves SMB shares and runs Docker apps on a ZFS RAIDZ2 pool.',
+      'Home devices reach the TrueNAS SCALE server over the LAN, or through Tailscale when away, and TrueNAS serves SMB shares and runs Docker apps on a ZFS RAIDZ2 pool. The CCTV recorder is wired to the same LAN.',
     nodes: [
-      { id: 'laptop', c: 0, r: 0, label: 'Laptop', sub: ['Arch + Windows'], tone: 'ext' },
-      { id: 'phone', c: 0, r: 1, label: 'Phone', sub: ['files + photos'], tone: 'ext' },
-      { id: 'away', c: 0, r: 2, label: 'Away from home', sub: ['laptop or phone'], tone: 'ext' },
-      { id: 'lan', c: 1, r: 0, label: 'Home LAN', sub: ['modem + lab router'] },
-      { id: 'printer', c: 1, r: 1, label: 'Printer', sub: ['on Wi-Fi'], tone: 'ext' },
-      { id: 'ts', c: 1, r: 2, label: 'Tailscale', sub: ['mesh VPN'] },
-      { id: 'smb', c: 2, r: 0, label: 'SMB shares', sub: ['homes + media'] },
-      { id: 'nas', c: 2, r: 1, label: 'TrueNAS SCALE', sub: ['home server'], tone: 'core' },
-      { id: 'zfs', c: 2, r: 2, label: 'ZFS RAIDZ2 pool', sub: ['four 3 TB drives'] },
-      { id: 'media', c: 3, r: 0, label: 'Media apps', sub: ['Jellyfin, Immich,', 'FileBrowser'] },
-      { id: 'auto', c: 3, r: 1, label: 'Automation + DNS', sub: ['n8n, AdGuard Home'] },
-      { id: 'dash', c: 3, r: 2, label: 'Dashboards', sub: ['Homelab NOC, Grafana,', 'Uptime Kuma, Portainer'] },
+      { id: 'laptop', c: 0, r: 0.5, label: 'Laptop', sub: ['Arch + Windows'], tone: 'ext' },
+      { id: 'phone', c: 0, r: 1.5, label: 'Phone', sub: ['files + photos'], tone: 'ext' },
+      { id: 'away', c: 0, r: 3, label: 'Away from home', sub: ['laptop or phone'], tone: 'ext' },
+      { id: 'cctv', c: 1, r: 0, label: 'CCTV recorder', sub: ['4 cameras, wired'], tone: 'ext' },
+      { id: 'lan', c: 1, r: 1, label: 'Home LAN', sub: ['modem + lab router'] },
+      { id: 'printer', c: 1, r: 2, label: 'Printer', sub: ['on Wi-Fi'], tone: 'ext' },
+      { id: 'ts', c: 1, r: 3, label: 'Tailscale', sub: ['mesh VPN'] },
+      { id: 'smb', c: 2, r: 1, label: 'SMB shares', sub: ['homes + media'] },
+      { id: 'nas', c: 2, r: 2, label: 'TrueNAS SCALE', sub: ['home server'], tone: 'core' },
+      { id: 'zfs', c: 2, r: 3, label: 'ZFS RAIDZ2 pool', sub: ['four 3 TB drives'] },
+      { id: 'media', c: 3, r: 1, label: 'Media apps', sub: ['Jellyfin, Immich,', 'FileBrowser'] },
+      { id: 'auto', c: 3, r: 2, label: 'Automation + DNS', sub: ['n8n, AdGuard Home'] },
+      { id: 'dash', c: 3, r: 3, label: 'Dashboards', sub: ['Homelab NOC, Grafana,', 'Uptime Kuma, Portainer'] },
     ],
     groups: [{ id: 'docker', label: 'Docker apps', nodes: ['media', 'auto', 'dash'] }],
     edges: [
       { from: 'laptop', to: 'lan', both: true },
       { from: 'phone', to: 'lan', both: true },
       { from: 'lan', to: 'printer' },
+      { from: 'cctv', to: 'lan', both: true },
       { from: 'away', to: 'ts', both: true },
       { from: 'lan', to: 'nas', both: true },
       { from: 'ts', to: 'nas', both: true },

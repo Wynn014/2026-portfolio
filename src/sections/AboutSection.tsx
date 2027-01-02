@@ -1,4 +1,7 @@
+import { links } from '../data/goals'
 import { profile } from '../data/profile'
+
+const github = links.find((l) => l.label === 'GitHub')
 
 export function AboutSection() {
   return (
@@ -16,6 +19,16 @@ export function AboutSection() {
       </div>
       <p className="school-full">{profile.schoolFull}</p>
       <p className="lede">{profile.intro}</p>
+      <nav className="shortcuts" aria-label="Shortcuts">
+        <a className="is-main" href="#projects">See my projects</a>
+        <a href="#certs">Certificates</a>
+        <a href="#contact">Contact me</a>
+        {github ? (
+          <a href={github.href} target="_blank" rel="noreferrer">
+            GitHub ↗
+          </a>
+        ) : null}
+      </nav>
       <div className="pills" style={{ marginTop: 14 }}>
         {profile.skills.map((skill) => (
           <span className="pill" key={skill}>

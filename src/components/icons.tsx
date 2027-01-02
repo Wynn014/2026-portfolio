@@ -18,6 +18,7 @@ const paths = {
   route: 'M5 19.500a2 2 0 100-4 2 2 0 000 4zM19 8.500a2 2 0 100-4 2 2 0 000 4zM7 17.500h7a3.500 3.500 0 000-7h-4a3.500 3.500 0 010-7h7',
   sound: 'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.500 4.500 0 010 6M18 6.500a8 8 0 010 11',
   window: 'M3 4.500h18v15H3zM3 9h18M6.500 6.800h.01M9.500 6.800h.01',
+  camera: 'M3 7h11.5v10H3zM14.5 10.8l6-3.3v9l-6-3.300M6.500 10.200h2.500',
   check: 'M4 4h16v16H4zM8 12l3 3 5.500-6',
 }
 
@@ -33,7 +34,8 @@ export function Icon({ name, ...rest }: { name: IconName; x?: number; y?: number
 
 /** Picks the icon for a diagram part from its words. The first match wins. */
 const words: [RegExp, IconName][] = [
-  [/phone|relay app/i, 'phone'],
+  [/cctv/i, 'camera'],
+  [/phone|orbit app/i, 'phone'],
   [/dispatch|claude|deepseek|grok|openrouter|ollama|judge|prism core|orchestrator|faster-whisper/i, 'spark'],
   [/n8n|router|lan\b|route trace|selector|matcher|ipc|clusterip|nodeport/i, 'route'],
   [/audit|auth\.log|events\.json|snapshot\.json|report|language|transaction|manifest/i, 'file'],

@@ -3,14 +3,14 @@ import { Icon } from './icons'
 import { RouteDemo } from './RouteDemo'
 
 const screens = [
-  { name: 'Home', file: 'relay-home.webp', alt: 'Relay home screen with device status, next class, to-dos and study cards' },
-  { name: 'Ask', file: 'relay-ask-answer.webp', alt: 'Relay answering a question about the laptop' },
-  { name: 'Study', file: 'relay-review-mandarin.webp', alt: 'A Mandarin flashcard in Relay' },
-  { name: 'Remote', file: 'relay-remote.webp', alt: 'Volume, brightness and workspaces of the laptop in Relay' },
+  { name: 'System', file: 'orbit-system.webp', alt: 'Orbit showing my devices in 3D, each with its answer time' },
+  { name: 'Study', file: 'orbit-study.webp', alt: 'Orbit with eleven ways to practise, from multiple choice to listening' },
+  { name: 'Remote', file: 'orbit-remote.webp', alt: 'Orbit with buttons for the laptop, its apps and the homelab, plus an air mouse and a TV remote' },
+  { name: 'Print', file: 'orbit-print.webp', alt: 'Orbit with my printer in 3D and buttons to print and scan' },
 ]
 
-/** Relay as a grid of glass tiles. The phone leans towards the pointer. */
-export function RelayBento() {
+/** Orbit as a grid of glass tiles. The phone leans towards the pointer. */
+export function OrbitBento() {
   const [at, setAt] = useState(0)
   const phone = useRef<HTMLDivElement>(null)
 
@@ -28,7 +28,7 @@ export function RelayBento() {
             <img key={s.name} src={`${import.meta.env.BASE_URL}shots/${s.file}`} alt={s.alt} aria-hidden={i !== at} className={i === at ? 'is-on' : ''} />
           ))}
         </div>
-        <div className="segments" role="group" aria-label="Relay screens" style={{ '--at': at } as React.CSSProperties}>
+        <div className="segments" role="group" aria-label="Orbit screens" style={{ '--at': at } as React.CSSProperties}>
           {screens.map((s, i) => (
             <button type="button" key={s.name} aria-pressed={i === at} onClick={() => setAt(i)}>
               {s.name}

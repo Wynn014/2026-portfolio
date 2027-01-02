@@ -2,10 +2,11 @@ import { useLayoutEffect, useRef, type ReactElement } from 'react'
 import { PageSteps } from './components/PageSteps'
 import { SectionNav } from './components/SectionNav'
 import { TopBar } from './components/TopBar'
-import { sections, type SectionId } from './data/sections'
+import { profile } from './data/profile'
+import { sections, steps, type SectionId } from './data/sections'
 import { useIsMobile } from './hooks/useIsMobile'
 import { useSwipe } from './hooks/useSwipe'
-import { useTab } from './hooks/useTab'
+import { stepOf, useTab } from './hooks/useTab'
 import { AboutSection } from './sections/AboutSection'
 import { CertsSection } from './sections/CertsSection'
 import { ContactSection } from './sections/ContactSection'
@@ -34,6 +35,7 @@ export function ProfilePage() {
 
   useLayoutEffect(() => {
     scrollTo({ top: 0, behavior: 'instant' })
+    document.title = active === 'about' ? profile.name : `${steps[stepOf({ section: active, part })].name} | ${profile.name}`
   }, [active, part])
 
   return (

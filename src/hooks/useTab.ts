@@ -2,10 +2,11 @@ import { useSyncExternalStore } from 'react'
 import { flushSync } from 'react-dom'
 import { steps } from '../data/sections'
 
-/** The open tab lives in the address (#projects/relay), so links and the back button work. */
+/** The open tab lives in the address (#projects/orbit), so links and the back button work. */
 function read() {
   const [section = '', part = ''] = location.hash.slice(1).split('/')
-  return { section, part }
+  // Orbit was called Relay before, and old links still say so
+  return { section, part: part === 'relay' ? 'orbit' : part }
 }
 type Tab = ReturnType<typeof read>
 

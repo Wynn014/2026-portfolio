@@ -26,7 +26,7 @@ export const sections: SectionMeta[] = [
 export const projectTabs = [
   { id: 'server', name: 'Home server' },
   { id: 'workspaces', name: 'Workspaces' },
-  { id: 'relay', name: 'Relay' },
+  { id: 'orbit', name: 'Orbit' },
   { id: 'kumpleto', name: 'Kumpleto PH' },
   { id: 'all', name: 'All projects' },
 ]

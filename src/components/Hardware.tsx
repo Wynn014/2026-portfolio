@@ -2,24 +2,26 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { buildCable, buildFloor, buildLaptop, buildModem, buildPhone, buildPrinter, buildRouter, buildServer } from './hardwareModel'
+import { buildCable, buildFloor, buildLaptop, buildModem, buildPhone, buildPrinter, buildRecorder, buildRouter, buildServer } from './hardwareModel'
 
-type View = 'all' | 'modem' | 'router' | 'phone' | 'laptop' | 'printer' | 'server' | 'inside'
+type View = 'all' | 'modem' | 'recorder' | 'router' | 'phone' | 'laptop' | 'printer' | 'server' | 'inside'
 
 const views: Record<View, { label: string; text: string; from: [number, number, number]; to: [number, number, number] }> = {
-  all: { label: 'Everything', text: 'The Globe modem is the center. Cables go to the router and the server, and Wi-Fi reaches my laptop, phone and printer.', from: [0.1, 4.3, 12.7], to: [-0.2, 0.75, 0] },
-  modem: { label: 'Modem', text: 'Globe At Home fiber modem. Internet enters here, and the whole house connects to it.', from: [-4, 2.1, 6.2], to: [-4.5, 0.6, 0.9] },
-  router: { label: 'Router', text: 'TP-Link router from around 2013 that now runs OpenWrt. I use it as my networking lab.', from: [-1.75, 2.5, 6.4], to: [-2.35, 0.75, -0.2] },
-  phone: { label: 'Phone', text: 'REDMI Note 17 Pro 5G with Relay, my own app, on the screen.', from: [-3.9, 1.3, 3.4], to: [-4.4, 0.9, -1.1] },
-  laptop: { label: 'Laptop', text: 'MSI Thin 15, my daily computer. The terminal on the screen is my real one.', from: [1.5, 3.3, 8.6], to: [0.5, 0.95, 0.3] },
-  printer: { label: 'Printer', text: 'HP Smart Tank 750. It is on the home network, so my laptop and my phone can both print.', from: [1.9, 4.5, 5.2], to: [-1.9, 1.15, -3.8] },
-  server: { label: 'Server', text: 'TrueNAS SCALE server in a small case with a wooden front. Always on.', from: [3.5, 2.5, 7.6], to: [3.85, 1.1, -0.2] },
-  inside: { label: 'Look inside', text: 'Ryzen 5 3400G, 16 GB of memory, a 1 TB SSD, and four 3 TB drives. Any two drives can fail without losing data.', from: [5.4, 4.6, 8.3], to: [3.85, 1.28, 0.1] },
+  all: { label: 'Everything', text: 'The Globe modem is the center. Cables go to the router, the server and the camera recorder, and Wi-Fi reaches my laptop, phone and printer.', from: [0.1, 8.1, 12.9], to: [-0.05, 0.75, -0.9] },
+  modem: { label: 'Modem', text: 'Globe At Home fiber modem. Internet enters here, and the whole house connects to it.', from: [-2.75, 2.7, 7.95], to: [-3.75, 0.98, 1.95] },
+  recorder: { label: 'Cameras', text: 'Hikvision recorder for my 4 security cameras. A cable connects it to the modem, and I can see the cameras in my own phone app.', from: [-2.85, 2.15, 8.6], to: [-3.75, 0.28, 2] },
+  router: { label: 'Router', text: 'TP-Link router from around 2013 that now runs OpenWrt. I use it as my networking lab.', from: [5, 2.5, 9.05], to: [4.4, 0.75, 2.45] },
+  phone: { label: 'Phone', text: 'REDMI Note 17 Pro 5G with Orbit, my own app, on the screen.', from: [1.15, 1.3, 7.25], to: [0.65, 0.9, 2.75] },
+  laptop: { label: 'Laptop', text: 'MSI Thin 15, my daily computer. The terminal on the screen is my real one.', from: [1.65, 3.3, 5.35], to: [0.65, 0.95, -2.95] },
+  printer: { label: 'Printer', text: 'HP Smart Tank 750. It is on the home network, so my laptop and my phone can both print.', from: [-0.15, 4.5, 5.95], to: [-3.95, 1.15, -3.05] },
+  server: { label: 'Server', text: 'TrueNAS SCALE server in a small case with a wooden front. Always on.', from: [7.35, 2.5, 4.2], to: [4.5, 1.1, -3.05] },
+  inside: { label: 'Look inside', text: 'Ryzen 5 3400G, 16 GB of memory, a 1 TB SSD, and four 3 TB drives. Any two drives can fail without losing data.', from: [9.4, 4.6, 4.1], to: [4.6, 1.28, -2.75] },
 }
 const order = Object.keys(views) as View[]
 
 const tags = [
   { id: 'modem', text: 'Modem' },
+  { id: 'recorder', text: 'Cameras' },
   { id: 'router', text: 'Router' },
   { id: 'phone', text: 'Phone' },
   { id: 'laptop', text: 'Laptop' },
@@ -34,6 +36,14 @@ const specs: { view: View; id: string; text: string; side: 0 | 1; row: 0 | 1 | 2
   { view: 'modem', id: 'modem-fiber', text: 'Fiber in', side: 1, row: 2, back: true },
   { view: 'modem', id: 'modem-phone', text: 'Telephone', side: 1, row: 1, back: true },
   { view: 'modem', id: 'modem-ports', text: '4 gigabit ports', side: 0, row: 1, back: true },
+  { view: 'recorder', id: 'recorder-name', text: 'Hikvision recorder', side: 0, row: 0 },
+  { view: 'recorder', id: 'recorder-cams', text: '4 cameras', side: 1, row: 0 },
+  { view: 'recorder', id: 'recorder-lights', text: 'Status lights', side: 1, row: 1 },
+  { view: 'recorder', id: 'recorder-front-usb', text: 'USB', side: 1, row: 2 },
+  { view: 'recorder', id: 'recorder-in', text: '4 camera inputs', side: 0, row: 0, back: true },
+  { view: 'recorder', id: 'recorder-screen', text: 'HDMI and VGA', side: 0, row: 2, back: true },
+  { view: 'recorder', id: 'recorder-lan', text: 'Network, 100 Mbps', side: 1, row: 0, back: true },
+  { view: 'recorder', id: 'recorder-power', text: '12 V power', side: 1, row: 2, back: true },
   { view: 'router', id: 'router-chip', text: '535 MHz, 32 MB memory', side: 0, row: 0 },
   { view: 'router', id: 'router-os', text: 'Runs OpenWrt', side: 0, row: 2 },
   { view: 'router', id: 'router-wifi', text: 'Wi-Fi 4, 300 Mbps', side: 1, row: 0 },
@@ -41,7 +51,7 @@ const specs: { view: View; id: string; text: string; side: 0 | 1; row: 0 | 1 | 2
   { view: 'router', id: 'router-in', text: 'Internet port', side: 1, row: 1, back: true },
   { view: 'router', id: 'router-out', text: '4 ports, 100 Mbps', side: 0, row: 1, back: true },
   { view: 'phone', id: 'phone-chip', text: 'Snapdragon 6s Gen 4', side: 0, row: 0 },
-  { view: 'phone', id: 'phone-relay', text: 'Relay, my app', side: 0, row: 2 },
+  { view: 'phone', id: 'phone-app', text: 'Orbit, my app', side: 0, row: 2 },
   { view: 'phone', id: 'phone-screen', text: '6.83" AMOLED, 120 Hz', side: 1, row: 0 },
   { view: 'phone', id: 'phone-battery', text: '8340 mAh battery', side: 1, row: 2 },
   { view: 'phone', id: 'phone-camera', text: '50 MP camera', side: 0, row: 0, back: true },
@@ -114,45 +124,47 @@ export default function Hardware() {
     sun.shadow.mapSize.set(2048, 2048)
     sun.shadow.radius = 5
     sun.shadow.normalBias = 0.02
-    Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 5, bottom: -5, far: 22 })
+    Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 7, bottom: -7, far: 26 })
     const rim = new THREE.DirectionalLight('#58bdf5', 1.5)
     rim.position.set(6, 4, -6)
-    scene.add(sun, rim, buildFloor())
+    const floor = buildFloor()
+    floor.position.z = -0.9
+    scene.add(sun, rim, floor)
 
+    // Two straight rows that all face forward: the tall things behind, the low ones in front
     const modem = buildModem()
-    modem.position.set(-4.5, 0, 0.9)
-    modem.rotation.y = 0.22
+    const recorder = buildRecorder()
     const router = buildRouter()
-    router.position.set(-2.35, 0, -0.2)
-    router.rotation.y = 0.08
-    const phone = buildPhone(`${import.meta.env.BASE_URL}shots/relay-remote.webp`, () => ask())
-    phone.group.position.set(-4.4, 0, -1.1)
-    phone.turn.rotation.y = 0.1
+    const phone = buildPhone(`${import.meta.env.BASE_URL}shots/orbit-phone.webp`, () => ask())
     const laptop = buildLaptop(`${import.meta.env.BASE_URL}shots/ws-terminal.webp`, () => ask())
-    laptop.position.set(0.5, 0, 0.4)
-    laptop.rotation.y = 0.06
     const printer = buildPrinter()
-    printer.position.set(-1.9, 0, -4.1)
-    printer.rotation.y = 0.1
     const server = buildServer()
-    server.group.position.set(3.9, 0, -0.3)
-    server.group.rotation.y = -0.42
-    const first = buildCable([[-4.42, 0.26, 0.2], [-4.35, 0.1, -0.1], [-3.9, 0.04, -0.75], [-3.3, 0.04, -1.3], [-2.9, 0.06, -1.3], [-2.84, 0.25, -0.88]], '#d9a21b')
-    const second = buildCable([[-4.22, 0.26, 0.22], [-4.1, 0.05, -0.05], [-3.5, 0.04, -1.1], [-2.2, 0.04, -1.8], [0.5, 0.04, -2.2], [2.6, 0.04, -2.6], [3.7, 0.5, -2.6], [4.2, 1.63, -1.85]], '#2f6fd0')
-    scene.add(modem, router, phone.group, laptop, printer, server.group, first.cable, second.cable)
+    printer.position.set(-3.95, 0, -3.35)
+    laptop.position.set(0.65, 0, -2.85)
+    server.group.position.set(4.5, 0, -3.15)
+    // The modem sits on the recorder, like on my shelf
+    recorder.position.set(-3.75, 0, 2)
+    modem.position.set(-3.75, 0.47, 1.95)
+    phone.group.position.set(0.65, 0, 2.75)
+    router.position.set(4.4, 0, 2.45)
+    // The cables share a lane between the rows
+    const first = buildCable([[-3.65, 0.73, 1.26], [-3.65, 0.64, 0.95], [-3.65, 0.5, 0.7], [-3.62, 0.14, 0.52], [-3.4, 0.04, 0.34], [-2.9, 0.04, 0.3], [0, 0.04, 0.3], [3.1, 0.04, 0.3], [3.7, 0.04, 0.42], [3.92, 0.05, 0.85], [3.93, 0.18, 1.4], [3.93, 0.25, 1.76]], '#d9a21b')
+    const second = buildCable([[-3.45, 0.73, 1.26], [-3.45, 0.64, 0.95], [-3.45, 0.5, 0.7], [-3.42, 0.14, 0.45], [-3.2, 0.04, 0.16], [-2.7, 0.04, 0.1], [0, 0.04, 0.1], [2.2, 0.04, 0.1], [2.66, 0.04, -0.05], [2.75, 0.04, -0.6], [2.75, 0.04, -4.4], [2.95, 0.05, -5], [3.8, 0.25, -5.2], [5, 1.3, -5.1], [5.38, 1.62, -4.95], [5.43, 1.63, -4.68]], '#2f6fd0')
+    const third = buildCable([[-4.05, 0.73, 1.26], [-4.08, 0.64, 0.95], [-4.15, 0.48, 0.66], [-4.4, 0.25, 0.47], [-4.66, 0.17, 0.5], [-4.735, 0.165, 0.77]], '#2f6fd0')
+    scene.add(modem, recorder, router, phone.group, laptop, printer, server.group, first.cable, second.cable, third.cable)
     // Wi-Fi from the modem to the phone, the laptop and the printer
     const arc = (...p: [number, number, number][]) => new THREE.QuadraticBezierCurve3(...(p.map((q) => new THREE.Vector3(...q)) as [THREE.Vector3, THREE.Vector3, THREE.Vector3]))
     const air = [
-      { path: arc([-5.3, 1.85, 0.1], [-5.1, 2.5, -0.6], [-4.45, 1.9, -1.1]), dots: 10 },
-      { path: arc([-3.75, 1.8, 0.35], [-2.2, 3.5, 0], [-0.6, 2.5, -1.2]), dots: 26 },
-      { path: arc([-5.2, 1.9, -0.1], [-5, 3.7, -2], [-3.2, 2.5, -3.8]), dots: 20 },
+      { path: arc([-2.85, 2.25, 1.2], [-0.9, 3.5, 2.1], [0.6, 1.85, 2.75]), dots: 18 },
+      { path: arc([-2.9, 2.3, 1.15], [-1.5, 4.1, -2], [0.1, 2.5, -4.5]), dots: 22 },
+      { path: arc([-4.65, 2.3, 1.15], [-4.6, 3.7, -1.2], [-4.2, 2.55, -3.2]), dots: 16 },
     ]
     const wifi = new THREE.InstancedMesh(new THREE.SphereGeometry(0.026, 12, 8), new THREE.MeshBasicMaterial({ color: '#8fdcff', transparent: true }), 56)
     const dot = new THREE.Object3D()
     scene.add(wifi)
 
     const anchors: Record<string, THREE.Object3D> = { ...server.points }
-    for (const [id, parent, y] of [['modem', modem, 0.85], ['router', router, 2], ['phone', phone.group, 1.95], ['laptop', laptop, 2.6], ['printer', printer, 2.75], ['server', server.group, 2.5]] as const) {
+    for (const [id, parent, y] of [['modem', modem, 0.85], ['router', router, 1.25], ['phone', phone.group, 1.8], ['laptop', laptop, 2.6], ['printer', printer, 2.75], ['server', server.group, 2.5]] as const) {
       anchors[id] = new THREE.Object3D()
       anchors[id].position.y = y
       parent.add(anchors[id])
@@ -177,6 +189,8 @@ export default function Hardware() {
     // How much of each thing is there, 0 to 1. Only the chosen one stays when you look closer.
     const devices = [
       { o: modem, on: 1, in: ['modem'] },
+      // It stays under the modem, so the modem never floats
+      { o: recorder, on: 1, in: ['recorder', 'modem'] },
       { o: router, on: 1, in: ['router'] },
       { o: phone.group, on: 1, in: ['phone'] },
       { o: laptop, on: 1, in: ['laptop'] },
@@ -204,7 +218,8 @@ export default function Hardware() {
       const look = new THREE.Vector3(...views[k].to)
       const from = new THREE.Vector3(...views[k].from)
       const away = Math.max(1, (k === 'all' ? 1.72 : k === 'phone' ? 1.1 : 1.45) / camera.aspect)
-      from.sub(look).multiplyScalar(away)
+      // From behind, the big things are in front, so it needs more room
+      from.sub(look).multiplyScalar(back && k === 'all' ? away * 1.24 : away)
       // The same height from the other side
       if (back) from.set(-from.x, from.y, -from.z)
       return { look, from: from.add(look) }
@@ -234,7 +249,7 @@ export default function Hardware() {
         ray.setFromCamera(pointer, camera)
         plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(near), controls.target)
         if (ray.ray.intersectPlane(plane, near)) controls.target.lerp(near, 1 - zoom / next)
-        controls.target.clamp(new THREE.Vector3(-5.6, 0.15, -4.4), new THREE.Vector3(5.2, 2.6, 1.6))
+        controls.target.clamp(new THREE.Vector3(-6, 0.15, -4.8), new THREE.Vector3(6, 2.6, 3))
       } else {
         // Zooming out always ends at the normal view
         const home = spot(current).look
@@ -288,7 +303,7 @@ export default function Hardware() {
       controls.update()
       if (!calm) {
         // A small sway, so the glass catches the light
-        phone.turn.rotation.y = 0.1 + (current === 'phone' ? Math.sin(now / 1500) * 0.16 : 0)
+        phone.turn.rotation.y = (current === 'phone' ? Math.sin(now / 1500) * 0.16 : 0)
         if (server.group.visible) for (const f of server.fans) f.rotation.y += dt * 2.2
       }
       wifi.visible = wired > 0.02
@@ -301,7 +316,7 @@ export default function Hardware() {
         wifi.setMatrixAt(n++, dot.matrix)
       }
       wifi.instanceMatrix.needsUpdate = true
-      for (const [i, c] of [first, second].entries()) {
+      for (const [i, c] of [first, second, third].entries()) {
         c.grow(wired)
         c.pulse.visible = !calm && wired === 1
         c.curve.getPointAt((now / 2600 + i * 0.5) % 1, c.pulse.position)
@@ -456,7 +471,7 @@ export default function Hardware() {
     <div className="hardware">
       {failed ? null : (
         <div className="hardware-frame">
-        <div className="hardware-view" ref={holder} role="img" aria-label="3D model of my modem, router, phone, laptop, printer and home server. Drag to turn it, scroll or pinch to zoom.">
+        <div className="hardware-view" ref={holder} role="img" aria-label="3D model of my modem, camera recorder, router, phone, laptop, printer and home server. Drag to turn it, scroll or pinch to zoom.">
           <div ref={labels} aria-hidden="true">
             <svg className="leaders">
               {specs.map((p) => (

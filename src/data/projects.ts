@@ -43,18 +43,18 @@ export const featured: Featured[] = [
     links: [],
   },
   {
-    id: 'relay',
-    title: 'Relay',
+    id: 'orbit',
+    title: 'Orbit',
     what: 'An Android app that lets me reach my laptop and server from my phone, over a private network.',
     facts: 'Android, Python, JavaScript, Tailscale. Started January 2027',
     hook: 'I wanted my whole setup in my pocket: laptop, server, notes, all of it.',
     story: [
       { label: 'One app, two brains', text: 'My laptop answers first. If it is off, a small hub on my server takes over, so the basics still work.' },
       { label: 'Locked by default', text: 'It is not open to the internet. A new phone needs a six-digit code from my laptop, and I can remove a lost phone with one command.' },
-      { label: 'The bug that looked random', text: 'Remote kept failing for no clear reason. It only happened while my Pomodoro timer was hidden: that window had no workspace number, and Relay tripped over it. Now a test covers it.' },
-      { label: 'Tested, not hoped', text: 'More than 170 automated tests check the app and the laptop side, from pairing to odd windows.' },
+      { label: 'The bug that looked random', text: 'Remote kept failing for no clear reason. It only happened while my Pomodoro timer was hidden: that window had no workspace number, and Orbit tripped over it. Now a test covers it.' },
+      { label: 'Tested, not hoped', text: 'More than 250 automated tests check the app and the laptop side, from pairing to odd windows.' },
     ],
-    diagram: 'relay',
+    diagram: 'orbit',
     links: [],
   },
   {

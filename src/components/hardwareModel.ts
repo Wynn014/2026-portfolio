@@ -317,7 +317,7 @@ export function buildPhone(screen: string, ready: () => void) {
   const eye = new THREE.Mesh(new THREE.CircleGeometry(0.017, 24), new THREE.MeshBasicMaterial({ color: '#000' }))
   body.add(at(eye, 0, 0.745, 0.045))
 
-  mark(body, { 'phone-screen': [0.37, 0.5, 0.05], 'phone-chip': [-0.37, 0.15, 0.05], 'phone-battery': [0.37, -0.35, 0.05], 'phone-relay': [-0.37, -0.5, 0.05], 'phone-camera': [0.235, 0.62, -0.1], 'phone-wide': [0.235, 0.42, -0.1], 'phone-charge': [-0.2, -0.45, -0.05] })
+  mark(body, { 'phone-screen': [0.37, 0.5, 0.05], 'phone-chip': [-0.37, 0.15, 0.05], 'phone-battery': [0.37, -0.35, 0.05], 'phone-app': [-0.37, -0.5, 0.05], 'phone-camera': [0.235, 0.62, -0.1], 'phone-wide': [0.235, 0.42, -0.1], 'phone-charge': [-0.2, -0.45, -0.05] })
   body.position.y = 0.93
   body.rotation.x = -0.1
   turn.add(body)
@@ -811,6 +811,101 @@ export function buildPrinter() {
   // Back: USB and power
   g.add(at(port(0.2, 0.18, metal, false), -1.2, 0.7, -1.74), at(port(0.3, 0.2, black, false), 1.5, 0.7, -1.74), at(box(2.4, 0.5, 0.03, slate, 0.014), 0, 1.15, -1.75))
   mark(g, { 'printer-feeder': [-1.1, 2.4, -0.2], 'printer-ink': [1.62, 1.1, 1.78], 'printer-wifi': [0.46, 1.79, 1.38], 'printer-out': [-0.8, 0.66, 2.3], 'printer-name': [-0.14, 1.37, 1.77], 'printer-usb': [-1.2, 0.7, -1.78], 'printer-power': [1.5, 0.7, -1.78] })
+  return weld(g)
+}
+
+/** The part of the recorder's front: straight at the back, round corners in front, with an optional dent. */
+function bezel(h: number, m: THREE.Material, dent = 0) {
+  const w = 1.575, r = 0.2, shape = new THREE.Shape()
+  shape.moveTo(-w, 0)
+  shape.lineTo(-w, r - 0.4)
+  shape.quadraticCurveTo(-w, -0.4, r - w, -0.4)
+  if (dent) for (const [x, y] of [[-1.1, -0.4], [-1.08, dent - 0.4], [1.2, dent - 0.4], [1.22, -0.4]]) shape.lineTo(x, y)
+  shape.lineTo(w - r, -0.4)
+  shape.quadraticCurveTo(w, -0.4, w, r - 0.4)
+  shape.lineTo(w, 0)
+  const mesh = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, curveSegments: 16 }), m)
+  mesh.rotation.x = -Math.PI / 2
+  mesh.castShadow = mesh.receiveShadow = true
+  return mesh
+}
+
+/** Camera recorder. The size and the back follow the maker's datasheet for this case (315 x 242 x 45 mm), the front follows my photos. */
+export function buildRecorder() {
+  const g = new THREE.Group()
+  const shell = mat('#2d2f32', 0.55, 0.35)
+  const front = mat('#2a2e32', 0.46, 0.1)
+  const dark = mat('#101214', 0.7)
+  const silver = mat('#8f969c', 0.35, 0.7)
+  // Metal case, then the plastic front in two parts with a thin seam
+  g.add(at(box(3.11, 0.42, 2.03, shell, 0.015), 0, 0.245, -0.195))
+  g.add(at(bezel(0.305, front), 0, 0.165, 0.81), at(bezel(0.118, front, 0.1), 0, 0.039, 0.81), at(box(3.06, 0.03, 0.3, dark, 0.01), 0, 0.16, 0.95))
+  for (const y of [0.07, 0.117]) g.add(at(box(2.3, 0.014, 0.09, front, 0.005), 0.06, y, 1.145))
+  for (const x of [-1.3, 1.3]) for (const z of [-0.95, 0.8]) g.add(at(rod(0.11, 0.045, hole, 24), x, 0.02, z))
+  // Name plate
+  g.add(at(box(0.47, 0.105, 0.012, mat('#1d2023', 0.4), 0.004), -1.1, 0.375, 1.208))
+  const name = print(0.43, 0.085, (c) => {
+    c.fillStyle = '#d5d9dc'
+    c.font = 'italic 800 62px Saira, "IBM Plex Sans", sans-serif'
+    c.textBaseline = 'middle'
+    c.textAlign = 'center'
+    c.fillText('HIKVISION', 172, 37, 330)
+  }, 800)
+  g.add(at(name, -1.1, 0.375, 1.2155))
+  // Three ring lights, open at the bottom. Power and network are on, the disk one blinks.
+  const lit = glow('#ffdfe2', 1.5)
+  const rest = mat('#4a5056', 0.5)
+  for (const [x, on] of [[0.9, 1], [1.07, 0], [1.235, 1]] as const) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.041, 0.0065, 10, 40, Math.PI * 1.74), on ? lit : rest)
+    ring.rotation.z = -Math.PI * 0.37
+    g.add(at(ring, x, 0.318, 1.211), at(box(0.022, 0.022, 0.006, on ? silver : rest, 0.003), x, 0.318, 1.21))
+  }
+  g.add(at(box(0.008, 0.03, 0.004, rest, 0.001), 1.35, 0.318, 1.209), at(box(0.008, 0.03, 0.004, rest, 0.001), 1.37, 0.318, 1.209))
+  const usb = at(port(0.13, 0.062, silver, false), 1.3, 0.098, 1.2)
+  usb.rotation.y = Math.PI
+  g.add(usb)
+  // Two fields of round holes and a screw on each side
+  for (const s of [-1, 1]) {
+    for (const z of [0.15, -0.53]) {
+      const field = print(0.54, 0.28, (c) => {
+        c.fillStyle = '#060708'
+        for (let j = 0; j < 5; j++) for (let i = 0; i < 10; i++) {
+          c.beginPath()
+          c.arc(20 + i * 37.5, 20 + j * 39, 13, 0, 7)
+          c.fill()
+        }
+      }, 700)
+      field.rotation.y = (s * Math.PI) / 2
+      g.add(at(field, s * 1.5565, 0.25, z))
+    }
+    const bolt = rod(0.036, 0.02, dark, 20)
+    bolt.rotation.z = Math.PI / 2
+    g.add(at(bolt, s * 1.56, 0.17, 0.6))
+  }
+  // Back, in the order of the datasheet: cameras, video out, USB, HDMI, VGA, audio, network, RS-485, power
+  const back = -1.212
+  const plug = (x: number, y: number, r: number, long: number, m: THREE.Material) => {
+    const a = rod(r, long, m, 24)
+    const b = rod(r * 0.62, 0.012, hole, 20)
+    a.rotation.x = b.rotation.x = Math.PI / 2
+    g.add(at(a, x, y, back - long / 2), at(b, x, y, back - long))
+  }
+  g.add(at(box(0.36, 0.32, 0.012, dark, 0.005), 0.208, 0.24, back))
+  for (const x of [0.295, 0.121]) for (const y of [0.315, 0.165]) plug(x, y, 0.05, 0.13, metal)
+  plug(-0.059, 0.32, 0.05, 0.13, metal)
+  for (const y of [0.315, 0.165]) plug(-0.792, y, 0.042, 0.09, silver)
+  plug(-1.314, 0.16, 0.06, 0.03, silver)
+  g.add(at(port(0.14, 0.07, silver, false), -0.059, 0.14, back), at(port(0.16, 0.065, silver, false), -0.264, 0.14, back))
+  g.add(at(port(0.2, 0.1, mat('#2f5fae', 0.5), false), -0.543, 0.16, back), at(port(0.16, 0.14), -0.984, 0.165, back))
+  g.add(at(box(0.08, 0.13, 0.05, mat('#3f9e5a', 0.55), 0.006), -1.14, 0.165, back), at(box(0.18, 0.13, 0.03, rest, 0.008), -1.4, 0.34, back))
+  const rocker = at(box(0.12, 0.085, 0.03, dark, 0.008), -1.4, 0.34, back - 0.014)
+  rocker.rotation.y = 0.16
+  g.add(rocker, at(box(0.035, 0.035, 0.02, metal, 0.012), -1.475, 0.17, back))
+  mark(g, {
+    'recorder-name': [-1.1, 0.38, 1.22], 'recorder-cams': [-0.5, 0.455, 0.1], 'recorder-lights': [1.235, 0.32, 1.22], 'recorder-front-usb': [1.3, 0.1, 1.22],
+    'recorder-in': [0.295, 0.315, -1.35], 'recorder-screen': [-0.264, 0.14, -1.24], 'recorder-lan': [-0.984, 0.165, -1.25], 'recorder-power': [-1.314, 0.16, -1.25],
+    recorder: [1.5, 0.4, 1.15],
+  })
   return weld(g)
 }
 

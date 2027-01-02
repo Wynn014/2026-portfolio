@@ -7,7 +7,9 @@ export function TopBar() {
   return (
     <header className="topbar">
       <div className="topbar-brand">
-        <strong>{profile.brand}</strong>
+        <a href="#about" title="Go to the first page">
+          <strong>{profile.brand}</strong>
+        </a>
       </div>
       <div className="topbar-meta">
         <span className="status-pill">

@@ -30,7 +30,7 @@ function Device({ x, y, icon, name, state, on = true }: { x: number; y: number; 
   )
 }
 
-/** How Relay finds its way: the laptop answers, and the server takes over when the laptop is off. */
+/** How Orbit finds its way: the laptop answers, and the server takes over when the laptop is off. */
 export function RouteDemo() {
   const [laptopOn, setLaptopOn] = useState(true)
   const [busy, setBusy] = useState(false)
