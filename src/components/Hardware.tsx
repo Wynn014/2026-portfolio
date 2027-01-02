@@ -2,16 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { buildCable, buildFloor, buildLaptop, buildModem, buildPhone, buildRouter, buildServer } from './hardwareModel'
+import { buildCable, buildFloor, buildLaptop, buildModem, buildPhone, buildPrinter, buildRouter, buildServer } from './hardwareModel'
 
-type View = 'all' | 'modem' | 'router' | 'phone' | 'laptop' | 'server' | 'inside'
+type View = 'all' | 'modem' | 'router' | 'phone' | 'laptop' | 'printer' | 'server' | 'inside'
 
 const views: Record<View, { label: string; text: string; from: [number, number, number]; to: [number, number, number] }> = {
-  all: { label: 'Everything', text: 'The Globe modem is the center. Cables go to the router and the server, and Wi-Fi reaches my laptop and phone.', from: [0.1, 4.3, 12.7], to: [-0.2, 0.75, 0] },
+  all: { label: 'Everything', text: 'The Globe modem is the center. Cables go to the router and the server, and Wi-Fi reaches my laptop, phone and printer.', from: [0.1, 4.3, 12.7], to: [-0.2, 0.75, 0] },
   modem: { label: 'Modem', text: 'Globe At Home fiber modem. Internet enters here, and the whole house connects to it.', from: [-4, 2.1, 6.2], to: [-4.5, 0.6, 0.9] },
   router: { label: 'Router', text: 'TP-Link router from around 2013 that now runs OpenWrt. I use it as my networking lab.', from: [-1.75, 2.5, 6.4], to: [-2.35, 0.75, -0.2] },
   phone: { label: 'Phone', text: 'REDMI Note 17 Pro 5G with Relay, my own app, on the screen.', from: [-3.9, 1.3, 3.4], to: [-4.4, 0.9, -1.1] },
   laptop: { label: 'Laptop', text: 'MSI Thin 15, my daily computer. The terminal on the screen is my real one.', from: [1.5, 3.3, 8.6], to: [0.5, 0.95, 0.3] },
+  printer: { label: 'Printer', text: 'HP Smart Tank 750. It is on the home network, so my laptop and my phone can both print.', from: [1.9, 4.5, 5.2], to: [-1.9, 1.15, -3.8] },
   server: { label: 'Server', text: 'TrueNAS SCALE server in a small case with a wooden front. Always on.', from: [3.5, 2.5, 7.6], to: [3.85, 1.1, -0.2] },
   inside: { label: 'Look inside', text: 'Ryzen 5 3400G, 16 GB of memory, a 1 TB SSD, and four 3 TB drives. Any two drives can fail without losing data.', from: [5.4, 4.6, 8.3], to: [3.85, 1.28, 0.1] },
 }
@@ -22,6 +23,7 @@ const tags = [
   { id: 'router', text: 'Router' },
   { id: 'phone', text: 'Phone' },
   { id: 'laptop', text: 'Laptop' },
+  { id: 'printer', text: 'Printer' },
   { id: 'server', text: 'Server' },
 ]
 /** Spec labels in tidy columns: side 0 is left, row 0 is the top. Some only show from the back. */
@@ -52,6 +54,13 @@ const specs: { view: View; id: string; text: string; side: 0 | 1; row: 0 | 1 | 2
   { view: 'laptop', id: 'laptop-gpu', text: 'RTX 2050', side: 1, row: 1 },
   { view: 'laptop', id: 'laptop-ssd', text: '512 GB SSD', side: 1, row: 2 },
   { view: 'laptop', id: 'laptop-name', text: 'MSI Thin 15 B12UCX', side: 1, row: 0, back: true },
+  { view: 'printer', id: 'printer-feeder', text: 'Feeds pages to scan', side: 0, row: 0 },
+  { view: 'printer', id: 'printer-name', text: 'HP Smart Tank 750', side: 0, row: 1 },
+  { view: 'printer', id: 'printer-out', text: 'Prints both sides', side: 0, row: 2 },
+  { view: 'printer', id: 'printer-wifi', text: 'Wi-Fi', side: 1, row: 0 },
+  { view: 'printer', id: 'printer-ink', text: 'Refillable ink tanks', side: 1, row: 2 },
+  { view: 'printer', id: 'printer-usb', text: 'USB', side: 1, row: 1, back: true },
+  { view: 'printer', id: 'printer-power', text: 'Power', side: 0, row: 1, back: true },
   { view: 'server', id: 'server-on', text: 'Always on', side: 0, row: 0 },
   { view: 'server', id: 'server-os', text: 'TrueNAS SCALE', side: 1, row: 0 },
   { view: 'server', id: 'server-disks', text: '12 TB, any 2 drives can fail', side: 1, row: 2 },
@@ -122,24 +131,28 @@ export default function Hardware() {
     const laptop = buildLaptop(`${import.meta.env.BASE_URL}shots/ws-terminal.webp`, () => ask())
     laptop.position.set(0.5, 0, 0.4)
     laptop.rotation.y = 0.06
+    const printer = buildPrinter()
+    printer.position.set(-1.9, 0, -4.1)
+    printer.rotation.y = 0.1
     const server = buildServer()
     server.group.position.set(3.9, 0, -0.3)
     server.group.rotation.y = -0.42
     const first = buildCable([[-4.42, 0.26, 0.2], [-4.35, 0.1, -0.1], [-3.9, 0.04, -0.75], [-3.3, 0.04, -1.3], [-2.9, 0.06, -1.3], [-2.84, 0.25, -0.88]], '#d9a21b')
     const second = buildCable([[-4.22, 0.26, 0.22], [-4.1, 0.05, -0.05], [-3.5, 0.04, -1.1], [-2.2, 0.04, -1.8], [0.5, 0.04, -2.2], [2.6, 0.04, -2.6], [3.7, 0.5, -2.6], [4.2, 1.63, -1.85]], '#2f6fd0')
-    scene.add(modem, router, phone.group, laptop, server.group, first.cable, second.cable)
-    // Wi-Fi from the modem to the phone and the laptop
+    scene.add(modem, router, phone.group, laptop, printer, server.group, first.cable, second.cable)
+    // Wi-Fi from the modem to the phone, the laptop and the printer
     const arc = (...p: [number, number, number][]) => new THREE.QuadraticBezierCurve3(...(p.map((q) => new THREE.Vector3(...q)) as [THREE.Vector3, THREE.Vector3, THREE.Vector3]))
     const air = [
       { path: arc([-5.3, 1.85, 0.1], [-5.1, 2.5, -0.6], [-4.45, 1.9, -1.1]), dots: 10 },
       { path: arc([-3.75, 1.8, 0.35], [-2.2, 3.5, 0], [-0.6, 2.5, -1.2]), dots: 26 },
+      { path: arc([-5.2, 1.9, -0.1], [-5, 3.7, -2], [-3.2, 2.5, -3.8]), dots: 20 },
     ]
-    const wifi = new THREE.InstancedMesh(new THREE.SphereGeometry(0.026, 12, 8), new THREE.MeshBasicMaterial({ color: '#8fdcff', transparent: true }), 36)
+    const wifi = new THREE.InstancedMesh(new THREE.SphereGeometry(0.026, 12, 8), new THREE.MeshBasicMaterial({ color: '#8fdcff', transparent: true }), 56)
     const dot = new THREE.Object3D()
     scene.add(wifi)
 
     const anchors: Record<string, THREE.Object3D> = { ...server.points }
-    for (const [id, parent, y] of [['modem', modem, 0.85], ['router', router, 2], ['phone', phone.group, 1.95], ['laptop', laptop, 2.6], ['server', server.group, 2.5]] as const) {
+    for (const [id, parent, y] of [['modem', modem, 0.85], ['router', router, 2], ['phone', phone.group, 1.95], ['laptop', laptop, 2.6], ['printer', printer, 2.75], ['server', server.group, 2.5]] as const) {
       anchors[id] = new THREE.Object3D()
       anchors[id].position.y = y
       parent.add(anchors[id])
@@ -167,6 +180,7 @@ export default function Hardware() {
       { o: router, on: 1, in: ['router'] },
       { o: phone.group, on: 1, in: ['phone'] },
       { o: laptop, on: 1, in: ['laptop'] },
+      { o: printer, on: 1, in: ['printer'] },
       { o: server.group, on: 1, in: ['server', 'inside'] },
     ]
     let wired = 1
@@ -220,7 +234,7 @@ export default function Hardware() {
         ray.setFromCamera(pointer, camera)
         plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(near), controls.target)
         if (ray.ray.intersectPlane(plane, near)) controls.target.lerp(near, 1 - zoom / next)
-        controls.target.clamp(new THREE.Vector3(-5.6, 0.15, -2), new THREE.Vector3(5.2, 2.6, 1.6))
+        controls.target.clamp(new THREE.Vector3(-5.6, 0.15, -4.4), new THREE.Vector3(5.2, 2.6, 1.6))
       } else {
         // Zooming out always ends at the normal view
         const home = spot(current).look
@@ -442,7 +456,7 @@ export default function Hardware() {
     <div className="hardware">
       {failed ? null : (
         <div className="hardware-frame">
-        <div className="hardware-view" ref={holder} role="img" aria-label="3D model of my modem, router, phone, laptop and home server. Drag to turn it, scroll or pinch to zoom.">
+        <div className="hardware-view" ref={holder} role="img" aria-label="3D model of my modem, router, phone, laptop, printer and home server. Drag to turn it, scroll or pinch to zoom.">
           <div ref={labels} aria-hidden="true">
             <svg className="leaders">
               {specs.map((p) => (

@@ -97,7 +97,8 @@ export const diagrams: Record<string, Diagram> = {
       { id: 'laptop', c: 0, r: 0, label: 'Laptop', sub: ['Arch + Windows'], tone: 'ext' },
       { id: 'phone', c: 0, r: 1, label: 'Phone', sub: ['files + photos'], tone: 'ext' },
       { id: 'away', c: 0, r: 2, label: 'Away from home', sub: ['laptop or phone'], tone: 'ext' },
-      { id: 'lan', c: 1, r: 0.5, label: 'Home LAN', sub: ['modem + lab router'] },
+      { id: 'lan', c: 1, r: 0, label: 'Home LAN', sub: ['modem + lab router'] },
+      { id: 'printer', c: 1, r: 1, label: 'Printer', sub: ['on Wi-Fi'], tone: 'ext' },
       { id: 'ts', c: 1, r: 2, label: 'Tailscale', sub: ['mesh VPN'] },
       { id: 'smb', c: 2, r: 0, label: 'SMB shares', sub: ['homes + media'] },
       { id: 'nas', c: 2, r: 1, label: 'TrueNAS SCALE', sub: ['home server'], tone: 'core' },
@@ -110,6 +111,7 @@ export const diagrams: Record<string, Diagram> = {
     edges: [
       { from: 'laptop', to: 'lan', both: true },
       { from: 'phone', to: 'lan', both: true },
+      { from: 'lan', to: 'printer' },
       { from: 'away', to: 'ts', both: true },
       { from: 'lan', to: 'nas', both: true },
       { from: 'ts', to: 'nas', both: true },

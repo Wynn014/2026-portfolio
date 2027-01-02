@@ -768,6 +768,52 @@ const side = vent(1.15, 0.62, s > 0)
   return { group, open, points, fans: [cooling, blower] }
 }
 
+export function buildPrinter() {
+  const g = new THREE.Group()
+  const white = mat('#dfe1de', 0.5)
+  const slate = mat('#4b4f53', 0.6)
+  const gray = mat('#74787b', 0.62)
+  const black = mat('#1b1c1e', 0.5)
+  // Dark base, white middle, black top
+  g.add(at(box(4.28, 0.52, 3.44, slate, 0.14), 0, 0.3, 0), at(box(4.34, 1.16, 3.5, white, 0.08), 0, 1.12, 0), at(box(4.3, 0.1, 3.46, black, 0.05), 0, 1.72, 0))
+  g.add(at(box(4.16, 0.16, 2.72, black, 0.07), 0, 1.84, -0.34))
+  for (const x of [-1.8, 1.8]) for (const z of [-1.4, 1.4]) g.add(at(rod(0.12, 0.08, black), x, 0.03, z))
+  // Page feeder on the left, its paper tray rises to the right
+  g.add(at(box(1.5, 0.46, 2.62, slate, 0.12), -1.3, 2.12, -0.36), at(box(1.48, 0.08, 2.6, gray, 0.04), -1.3, 2.34, -0.36))
+  for (const z of [0.79, -1.51]) g.add(at(box(0.9, 0.34, 0.3, gray, 0.1), -0.2, 2.1, z))
+  g.add(at(box(0.95, 0.05, 2.1, gray, 0.02), -0.18, 2.06, -0.36))
+  const tray = at(box(1.75, 0.05, 2.06, gray, 0.02), 1.08, 2.25, -0.36)
+  tray.rotation.z = 0.22
+  g.add(tray)
+  for (const z of [0.38, -1.1]) g.add(at(box(0.5, 0.16, 0.05, slate, 0.02), -0.1, 2.15, z))
+  // Where the pages come out
+  g.add(at(box(2.72, 0.5, 0.06, hole, 0.02), -0.3, 0.82, 1.735))
+  g.add(at(box(2.66, 0.26, 1.15, slate, 0.1), -0.3, 0.5, 2.06), at(box(2.56, 0.03, 1.08, gray, 0.012), -0.3, 0.64, 2.06))
+  // Ink windows: black on the left, the three colors on the right
+  for (const [x, color] of [[-1.93, '#2a2b2d'], [1.34, '#f2b705'], [1.62, '#cf2f78'], [1.9, '#1697d4']] as const) {
+    g.add(at(box(0.15, 0.48, 0.03, black, 0.014), x, 0.98, 1.75), at(box(0.045, 0.36, 0.02, mat(color, 0.35), 0.008), x + 0.03, 0.96, 1.768))
+  }
+  const logo = print(0.34, 0.34, (c) => {
+    c.fillStyle = '#85898c'
+    c.beginPath()
+    c.arc(51, 51, 47, 0, 7)
+    c.fill()
+    c.fillStyle = '#eceeec'
+    c.font = 'italic 600 62px "IBM Plex Sans", sans-serif'
+    c.textAlign = 'center'
+    c.fillText('hp', 50, 68)
+  })
+  g.add(at(logo, -0.3, 1.37, 1.754))
+  // Display and round buttons. The Wi-Fi one is lit.
+  g.add(at(box(0.84, 0.014, 0.2, mat('#77807a', 0.3), 0.005), -0.3, 1.772, 1.38))
+  for (const x of [-1.9, -1.45, -1.25, -1.05, 0.66, 0.86, 1.06]) g.add(at(rod(0.07, 0.012, slate, 24), x, 1.772, 1.38))
+  g.add(at(rod(0.05, 0.016, glow('#2f8cff', 1.8), 24), 0.46, 1.774, 1.38))
+  // Back: USB and power
+  g.add(at(port(0.2, 0.18, metal, false), -1.2, 0.7, -1.74), at(port(0.3, 0.2, black, false), 1.5, 0.7, -1.74), at(box(2.4, 0.5, 0.03, slate, 0.014), 0, 1.15, -1.75))
+  mark(g, { 'printer-feeder': [-1.1, 2.4, -0.2], 'printer-ink': [1.62, 1.1, 1.78], 'printer-wifi': [0.46, 1.79, 1.38], 'printer-out': [-0.8, 0.66, 2.3], 'printer-name': [-0.14, 1.37, 1.77], 'printer-usb': [-1.2, 0.7, -1.78], 'printer-power': [1.5, 0.7, -1.78] })
+  return weld(g)
+}
+
 export function buildCable(points: [number, number, number][], color: string) {
   const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), false, 'centripetal')
   const cable = new THREE.Mesh(new THREE.TubeGeometry(curve, 120, 0.038, 12), mat(color, 0.45))
