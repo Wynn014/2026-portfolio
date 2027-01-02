@@ -1,143 +1,76 @@
-export type Project = {
+export type Shot = { file: string; alt: string; note?: string }
+
+export type Featured = {
+  /** Its tab in the address, #projects/<id>. */
+  id: string
   title: string
-  summary: string
-  tags: string[]
-  href?: string
-  hrefLabel?: string
-  /** Key into diagrams in ./diagrams.ts */
+  /** One plain sentence: what it is. */
+  what: string
+  facts: string
+  shots?: Shot[]
+  /** True stories only: each one happened and is in PROGRESS.md or the repository. */
+  story: { label: string; text: string }[]
+  /** One strong line above the story. */
+  hook?: string
   diagram?: string
+  links: { label: string; href: string }[]
 }
 
-export const projects: Project[] = [
+export const featured: Featured[] = [
   {
-    title: 'Relay — Phone Access to My Laptop and Homelab',
-    diagram: 'relay',
-    summary:
-      'Android app that connects my phone to my laptop and home server over a private Tailscale network. It shows my day, syncs notes and study cards, browses files, and lets me see and control the laptop screen. A small hub on the server keeps the basics working when the laptop is off. Phones pair with a one-time code and can be removed at any time. Built with Claude Code.',
-    tags: ['Android', 'Python', 'JavaScript', 'Tailscale', 'Jan 2027'],
+    id: 'workspaces',
+    title: 'My Arch workspaces',
+    what: 'Every number key on my laptop opens a tool I made for it. This is what I look at all day.',
+    facts: 'Arch Linux, Hyprland, Python, JavaScript, SQLite',
+    story: [
+      { label: 'Why number keys', text: 'One key, one tool. I press Super + 3 and see my whole system, with no browser tabs to dig through.' },
+      { label: 'What broke', text: 'My lab router told every device to use it for DNS, then refused every lookup. I turned that off and put the router on the NetLab map, so I can see it.' },
+      { label: 'What keeps it working', text: 'Ten checks run every morning at 10. If one fails, my phone gets an alert. If all pass, I hear nothing.' },
+    ],
+    links: [{ label: 'My dotfiles', href: 'https://github.com/Wynn014/dotfiles' }],
   },
   {
-    title: 'Dispatch — Personal AI Assistant',
-    diagram: 'dispatch',
-    summary:
-      'Chat and voice assistant on my laptop with one lead and nine specialist roles. It uses Claude first, switches to free cloud models when needed, and can answer fully offline with a local model. Spoken answers are generated on the laptop. Built with Claude Code.',
-    tags: ['Python', 'Ollama', 'OpenRouter', 'Voice'],
-  },
-  {
-    title: 'Study Hub',
-    summary:
-      'Flashcard system for Japanese, Mandarin, networking, cloud, and coding. It schedules reviews by how well I remembered each card, and my progress stays in sync between laptop, phone, and Discord. Built with Claude Code.',
-    tags: ['Python', 'SQLite', 'JavaScript', 'Spaced repetition'],
-  },
-  {
-    title: 'Arch Command Center',
-    summary:
-      'Local dashboard for my Arch Linux laptop and homelab: system health, services, backups, and quick actions in one window. Its colors follow the desktop wallpaper, and it only listens on the laptop itself. Built with Claude Code.',
-    tags: ['Python', 'JavaScript', 'Arch', 'Monitoring'],
-  },
-  {
-    title: 'Homelab n8n Workflows',
-    summary:
-      'Self-hosted n8n workflows that run daily briefings, study drills, and homelab, backup, and security checks, with results sent to Discord and my phone.',
-    tags: ['n8n', 'Automation', 'Discord', 'ntfy'],
-    href: 'https://github.com/Wynn014/homelab-n8n-workflows',
-    hrefLabel: 'GitHub',
-  },
-  {
-    title: 'Prism — Multi-Model AI Comparison CLI',
-    diagram: 'prism',
-    summary:
-      'Python CLI that sends one prompt concurrently to three AI models via OpenRouter (Claude, DeepSeek, Grok), streams responses side by side in terminal panels, and runs a judge model to score answers (1–10) and synthesize a final Markdown report. Supports free-model mode, custom model flags, and an offline mock demo.',
-    tags: ['Python', 'OpenRouter', 'CLI', 'Dec 2026'],
-    href: 'https://github.com/Wynn014/prism',
-    hrefLabel: 'GitHub',
-  },
-  {
-    title: 'TrueNAS Home Lab & Automation Stack',
+    id: 'server',
+    title: 'My home server',
+    what: 'A TrueNAS machine that keeps my photos, media, automations and monitoring at home. Its four drives hold 12 TB, and half of that is spare in case drives fail.',
+    facts: 'TrueNAS SCALE, ZFS RAIDZ2, Docker, OpenWrt, Tailscale',
+    story: [
+      { label: 'What runs on it', text: 'Immich keeps my photos, Jellyfin plays my media, and n8n runs my daily briefings and backup checks.' },
+      { label: 'What broke', text: 'Immich stopped twice while converting new videos. The server had memory left, but Immich had reached its own limit, so I raised it.' },
+      { label: 'What I rely on', text: 'Two drives can fail without losing files. My laptop is backed up to it every night.' },
+    ],
     diagram: 'homelab-stack',
-    summary:
-      'Self-hosted TrueNAS SCALE server with a 10.9 TiB ZFS RAIDZ2 pool, OpenWrt router, Tailscale mesh VPN, and Docker services (Homepage, Homelab NOC, Jellyfin, Immich, FileBrowser, n8n, Uptime Kuma, Prometheus, Grafana, AdGuard Home, Portainer).',
-    tags: ['TrueNAS', 'OpenWrt', 'Tailscale', 'Docker'],
+    links: [],
   },
   {
-    title: 'Homelab NOC',
-    diagram: 'homelab-noc',
-    summary:
-      'Dark-terminal Network Operations Center dashboard with real-time server-side health checks, interactive hop-by-hop route trace, port registry, and CIDR calculator.',
-    tags: ['Docker', 'Nginx', 'Tailscale', 'GitHub Pages'],
-    href: 'https://wynn014.github.io/homelab-noc/',
-    hrefLabel: 'Live demo',
+    id: 'relay',
+    title: 'Relay',
+    what: 'An Android app that lets me reach my laptop and server from my phone, over a private network.',
+    facts: 'Android, Python, JavaScript, Tailscale. Started January 2027',
+    hook: 'I wanted my whole setup in my pocket: laptop, server, notes, all of it.',
+    story: [
+      { label: 'One app, two brains', text: 'My laptop answers first. If it is off, a small hub on my server takes over, so the basics still work.' },
+      { label: 'Locked by default', text: 'It is not open to the internet. A new phone needs a six-digit code from my laptop, and I can remove a lost phone with one command.' },
+      { label: 'The bug that looked random', text: 'Remote kept failing for no clear reason. It only happened while my Pomodoro timer was hidden: that window had no workspace number, and Relay tripped over it. Now a test covers it.' },
+      { label: 'Tested, not hoped', text: 'More than 170 automated tests check the app and the laptop side, from pairing to odd windows.' },
+    ],
+    diagram: 'relay',
+    links: [],
   },
   {
-    title: 'Homelab Sentinel',
-    diagram: 'homelab-sentinel',
-    summary:
-      'Simple local scripts that automatically back up and restore an Arch Linux laptop and a TrueNAS server.',
-    tags: ['Arch', 'TrueNAS', 'Bash', 'Python'],
-    href: 'https://github.com/Wynn014/homelab-sentinel',
-    hrefLabel: 'GitHub',
-  },
-  {
-    title: 'TrueNAS Login Monitor',
-    diagram: 'truenas-login-monitor',
-    summary:
-      'Lightweight script for TrueNAS SCALE that tracks admin login attempts and sends alerts.',
-    tags: ['TrueNAS', 'Python', 'Monitoring', 'Alerts'],
-    href: 'https://github.com/Wynn014/truenas-login-monitor',
-    hrefLabel: 'GitHub',
-  },
-  {
-    title: 'AI Fleet',
-    diagram: 'ai-fleet',
-    summary:
-      'Containerized Python multi-agent Discord automation bot on TrueNAS that pulls live host telemetry, including ZFS storage, CPU, RAM, uptime, and service health. It also saves notes and to-dos and runs study reviews from Discord.',
-    tags: ['Discord', 'Python', 'Docker', 'TrueNAS'],
-    href: 'https://github.com/Wynn014/truenas-ai-fleet',
-    hrefLabel: 'GitHub',
-  },
-  {
-    title: 'Arch Linux + Hyprland Rice',
-    diagram: 'dotfiles',
-    summary:
-      'Daily-driver Arch setup with Hyprland, Caelestia dynamic theming, local Ollama, and custom desktop scripts.',
-    tags: ['Arch', 'Hyprland', 'Caelestia', 'Ollama'],
-    href: 'https://github.com/Wynn014/dotfiles',
-    hrefLabel: 'GitHub',
-  },
-  {
-    title: 'Hypr Spatial Audio',
-    diagram: 'hypr-spatial-audio',
-    summary:
-      'Simple spatial-audio daemon for Hyprland that shifts sound cues based on the active window.',
-    tags: ['Hyprland', 'Python', 'Audio', 'Linux'],
-    href: 'https://github.com/Wynn014/hypr-spatial-audio',
-    hrefLabel: 'GitHub',
-  },
-  {
-    title: 'Hypr Voice Orchestrator',
-    diagram: 'hypr-voice-orchestrator',
-    summary:
-      'Local voice controller for Hyprland that opens, closes, and switches apps and windows by voice.',
-    tags: ['Hyprland', 'Python', 'faster-whisper', 'Voice'],
-    href: 'https://github.com/Wynn014/hypr-voice-orchestrator',
-    hrefLabel: 'GitHub',
-  },
-  {
-    title: 'Kubernetes Homelab Lab',
-    diagram: 'k8s-homelab-lab',
-    summary:
-      'Simple hands-on Kubernetes lab using Docker, k3d, and kubectl with starter manifests and setup scripts.',
-    tags: ['Kubernetes', 'k3d', 'Docker', 'kubectl'],
-    href: 'https://github.com/Wynn014/k8s-homelab-lab',
-    hrefLabel: 'GitHub',
-  },
-  {
+    id: 'kumpleto',
     title: 'Kumpleto PH',
+    what: 'Tells you what to bring for 13 government transactions. Answer two short questions and get a checklist, in English, Taglish, Filipino or Bisaya.',
+    facts: 'HTML, CSS, JavaScript',
+    shots: [{ file: 'kumpleto-services.webp', alt: 'The list of government services on Kumpleto PH, such as passport, national ID and birth certificate' }],
+    hook: 'People look for requirements in Facebook groups, then get sent home for one missing paper.',
+    story: [
+      { label: 'Youngest in the room', text: 'I was the only first-year at Grok Build Manila on December 5, and I had no team. With little time, I built the first version and pitched it alone.' },
+      { label: 'Then it kept growing', text: 'Eight days later it covered 13 transactions, four languages, and all 1,642 cities and municipalities in the Philippines.' },
+      { label: 'No guessing', text: 'If an official page does not confirm a fee, you see a blank and a link. A wrong amount can waste a whole trip.' },
+      { label: 'Made for seniors too', text: 'Large text, big buttons, plain words, no pop-ups and no time limits. You can even ask by voice.' },
+    ],
     diagram: 'kumpleto-ph',
-    summary:
-      'Mobile-friendly, senior-friendly chat-style assistant that lists requirements for 13 Philippine government transactions, with fees shown as placeholders that link to official pages. Supports English, Taglish, Filipino, and Bisaya, plus search by PSA location code (PSGC). Built with HTML, CSS, and JavaScript and deployed on GitHub Pages.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
-    href: 'https://wynn014.github.io/kumpleto-ph/',
-    hrefLabel: 'Live site',
+    links: [{ label: 'Open the site', href: 'https://wynn014.github.io/kumpleto-ph/' }],
   },
 ]

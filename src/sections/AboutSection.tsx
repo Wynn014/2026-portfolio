@@ -3,12 +3,17 @@ import { profile } from '../data/profile'
 export function AboutSection() {
   return (
     <section id="about" className="profile-section">
-      <p className="kicker">About</p>
-      <h1 className="hero-name">{profile.name}</h1>
-      <p className="hero-role">
-        {profile.role} at {profile.school}
-      </p>
-      <p className="hero-focus">{profile.focus}</p>
+      <div className="hero">
+        <div>
+          <p className="kicker">About</p>
+          <h1 className="hero-name">{profile.name}</h1>
+          <p className="hero-role">
+            {profile.role} at {profile.school}
+          </p>
+          <p className="hero-focus">{profile.focus}</p>
+        </div>
+        <img className="portrait" src={`${import.meta.env.BASE_URL}shots/wynn.webp`} alt={`${profile.name} at a laptop`} width={1116} height={1116} />
+      </div>
       <p className="school-full">{profile.schoolFull}</p>
       <p className="lede">{profile.intro}</p>
       <div className="pills" style={{ marginTop: 14 }}>

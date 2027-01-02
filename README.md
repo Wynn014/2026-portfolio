@@ -1,13 +1,17 @@
 # Whinzen Ayhon portfolio
 
-A simple glass profile for Whinzen Ayhon. One page, labeled section links, and a deep indigo frosted-glass look.
+Portfolio of Whinzen Ayhon, with a 3D model of the home lab, the Arch Linux workspaces, and the projects behind them. Every page has its own address, and Next or a swipe moves between them.
 
 ## Edit content
 
 All copy lives in `src/data/`:
 
 - `profile.ts`: name, intro, education, roles, skills, quote
-- `projects.ts`: project cards
+- `projects.ts`: the four main projects and their stories
+- `cards.ts`: cards in All projects
+- `workspaces.ts`: Arch workspaces; images live in `public/shots/`
+- `diagrams.ts`: architecture diagrams
+- `sections.ts`: tabs and the order of the Next button
 - `certs.ts`: 2026 certificates; images live in `public/certs/`
 - `events.ts`: 2026 events
 - `goals.ts`: goals, program aims, and contact links
