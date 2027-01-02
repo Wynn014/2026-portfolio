@@ -116,7 +116,7 @@ export default function Hardware() {
     const router = buildRouter()
     router.position.set(-2.35, 0, -0.2)
     router.rotation.y = 0.08
-    const phone = buildPhone(`${import.meta.env.BASE_URL}shots/relay-home.webp`, () => ask())
+    const phone = buildPhone(`${import.meta.env.BASE_URL}shots/relay-remote.webp`, () => ask())
     phone.group.position.set(-4.4, 0, -1.1)
     phone.turn.rotation.y = 0.1
     const laptop = buildLaptop(`${import.meta.env.BASE_URL}shots/ws-terminal.webp`, () => ask())

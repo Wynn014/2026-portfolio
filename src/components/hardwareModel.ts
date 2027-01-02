@@ -317,7 +317,7 @@ export function buildPhone(screen: string, ready: () => void) {
   const eye = new THREE.Mesh(new THREE.CircleGeometry(0.017, 24), new THREE.MeshBasicMaterial({ color: '#000' }))
   body.add(at(eye, 0, 0.745, 0.045))
 
-  mark(body, { 'phone-screen': [0.2, 0.5, 0.05], 'phone-chip': [-0.25, 0.15, 0.05], 'phone-battery': [0.25, -0.35, 0.05], 'phone-relay': [-0.25, -0.5, 0.05], 'phone-camera': [0.235, 0.62, -0.1], 'phone-wide': [0.235, 0.42, -0.1], 'phone-charge': [-0.2, -0.45, -0.05] })
+  mark(body, { 'phone-screen': [0.37, 0.5, 0.05], 'phone-chip': [-0.37, 0.15, 0.05], 'phone-battery': [0.37, -0.35, 0.05], 'phone-relay': [-0.37, -0.5, 0.05], 'phone-camera': [0.235, 0.62, -0.1], 'phone-wide': [0.235, 0.42, -0.1], 'phone-charge': [-0.2, -0.45, -0.05] })
   body.position.y = 0.93
   body.rotation.x = -0.1
   turn.add(body)
